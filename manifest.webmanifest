@@ -1,0 +1,32 @@
+{
+  "name": "2027년 경기남부 동유럽 9박 10일 순례 여행 안내",
+  "short_name": "동유럽 순례",
+  "description": "독일·오스트리아·헝가리·슬로바키아·체코 5개국 동선 지도, 10일 일정, 호텔 택시 카드, 환율 계산기, 긴급 SOS 오프라인 웹앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F6F9",
+  "theme_color": "#1B365D",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
