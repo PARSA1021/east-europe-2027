@@ -1,4 +1,4 @@
-const CACHE_NAME = 'east-europe-2027-v2';
+const CACHE_NAME = 'east-europe-2027-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
