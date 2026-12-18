@@ -45,6 +45,7 @@ const KEY_WALLET = 'gn_ee_wallet_v7';
 const KEY_NOTES = 'gn_ee_notes_v7';
 const KEY_RATES = 'gn_ee_rates_v7';
 const KEY_COLLAPSE = 'gn_ee_collapse_v8';
+const KEY_PILGRIMAGE_READ = 'gn_ee_pilgrimage_read_v1';
 
 const state = {
   activeTab: 'home',
@@ -63,8 +64,13 @@ const state = {
   wallet: { pnr: '', seat: '', room: '', leaderName: '', leaderPhone: '', busNo: '', insurance: '' },
   notes: {},
   collapsed: {},
+  pilgrimageRead: {},
+  expandedQuotes: {},
   currency: { code: 'EUR', amount: '20', dir: 'toKRW', addTip: false, rates: { EUR: 1520, HUF: 3.85, CZK: 60.5 }, updatedAt: '오프라인 기준 환율' },
   modalAttrId: null,
+  modalSpeechId: null,
+  speechTab: 'summary',
+  lastFocusedEl: null,
   openOverlays: []
 };
 
@@ -116,6 +122,9 @@ function loadState() {
     const savedCollapse = localStorage.getItem(KEY_COLLAPSE);
     if (savedCollapse) state.collapsed = JSON.parse(savedCollapse) || {};
 
+    const savedPilgrimageRead = localStorage.getItem(KEY_PILGRIMAGE_READ);
+    if (savedPilgrimageRead) state.pilgrimageRead = JSON.parse(savedPilgrimageRead) || {};
+
     // Auto-select live European trip day if currently inside Jan 5–14, 2027
     const liveStatus = getTripStatus();
     if (liveStatus.inTrip && liveStatus.currentDay) {
@@ -143,6 +152,24 @@ function saveRates() {
 }
 function saveCollapse() {
   try { localStorage.setItem(KEY_COLLAPSE, JSON.stringify(state.collapsed)); } catch (e) {}
+}
+function savePilgrimageRead() {
+  try { localStorage.setItem(KEY_PILGRIMAGE_READ, JSON.stringify(state.pilgrimageRead)); } catch (e) {}
+}
+function togglePilgrimageRead(storyId) {
+  const next = !state.pilgrimageRead[storyId];
+  state.pilgrimageRead[storyId] = next;
+  savePilgrimageRead();
+  render();
+  showToast(next ? '성지순례 구간 묵상 완료로 기록했습니다.' : '묵상 완료 표시를 해제했습니다.');
+}
+function toggleTimelineQuote(tlId) {
+  state.expandedQuotes[tlId] = !state.expandedQuotes[tlId];
+  const el = document.getElementById(`tl-quote-wrap-${tlId}`);
+  const t = PILGRIMAGE_TIMELINE.find(x => x.id === tlId);
+  if (!el || !t || !t.quote) return;
+  const expanded = Boolean(state.expandedQuotes[tlId]);
+  el.innerHTML = renderTimelineQuoteInner(t, expanded);
 }
 
 function isSectionOpen(key, defaultOpen) {
@@ -332,6 +359,9 @@ function openOverlay(name) {
   const id = OVERLAY_IDS[name];
   const el = document.getElementById(id);
   if (!el) return;
+  if (state.openOverlays.length === 0 && typeof document.activeElement === 'object') {
+    state.lastFocusedEl = document.activeElement;
+  }
   el.classList.remove('hidden');
   el.classList.add('flex');
   document.body.style.overflow = 'hidden';
@@ -349,8 +379,15 @@ function hideOverlayDom(name) {
     el.classList.remove('flex');
   }
   if (name === 'attraction') state.modalAttrId = null;
+  if (name === 'speech') state.modalSpeechId = null;
   state.openOverlays = state.openOverlays.filter(x => x !== name);
-  if (state.openOverlays.length === 0) document.body.style.overflow = '';
+  if (state.openOverlays.length === 0) {
+    document.body.style.overflow = '';
+    try {
+      if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') state.lastFocusedEl.focus();
+    } catch (e) {}
+    state.lastFocusedEl = null;
+  }
 }
 
 function closeOverlay(name, fromPopstate) {
@@ -1107,7 +1144,30 @@ function copySpeechQuotes(speechId) {
   copyText(lines, '핵심 말씀');
 }
 
-function openSpeechModal(speechId) {
+function shareSpeechLink(speechId) {
+  const sp = PILGRIMAGE_SPEECHES[speechId];
+  if (!sp) return;
+  const base = (location.origin && location.origin !== 'null')
+    ? `${location.origin}${location.pathname}`
+    : 'https://parsa1021.github.io/east-europe-2027/';
+  copyText(`${base}#speech-${sp.id}`, `${sp.title} 바로가기 링크`);
+}
+
+function updateSpeechProgress() {
+  const bodyEl = document.getElementById('speech-modal-body');
+  const fillEl = document.getElementById('speech-progress-fill');
+  if (!bodyEl || !fillEl) return;
+  const maxScroll = Math.max(0, bodyEl.scrollHeight - bodyEl.clientHeight);
+  const pct = maxScroll > 0 ? Math.min(100, Math.round((bodyEl.scrollTop / maxScroll) * 100)) : 100;
+  fillEl.style.width = `${pct}%`;
+}
+
+function setSpeechTab(tab) {
+  state.speechTab = tab === 'full' ? 'full' : 'summary';
+  if (state.modalSpeechId) renderSpeechModalContent(state.modalSpeechId);
+}
+
+function renderSpeechModalContent(speechId) {
   const sp = PILGRIMAGE_SPEECHES[speechId];
   if (!sp) return;
   const otherId = speechId === 'vienna_2015' ? 'vienna_2018' : 'vienna_2015';
@@ -1116,13 +1176,24 @@ function openSpeechModal(speechId) {
   const badgeEl = document.getElementById('speech-modal-badge');
   const titleEl = document.getElementById('speech-modal-title');
   const fontEl = document.getElementById('speech-font-label');
+  const tabSum = document.getElementById('speech-tab-summary');
+  const tabFull = document.getElementById('speech-tab-full');
   const bodyEl = document.getElementById('speech-modal-body');
   const footerEl = document.getElementById('speech-modal-footer');
   if (!bodyEl || !footerEl) return;
 
+  const isFull = state.speechTab === 'full';
   if (badgeEl) badgeEl.innerHTML = `${ICONS.bookOpen}<span>${escapeHtml(sp.badge)}</span>`;
   if (titleEl) titleEl.textContent = sp.title;
   if (fontEl) fontEl.textContent = state.fontSize === 'xlarge' ? '가 최대' : state.fontSize === 'large' ? '가 크게' : '가 보통';
+  if (tabSum) {
+    tabSum.classList.toggle('is-active', !isFull);
+    tabSum.setAttribute('aria-selected', String(!isFull));
+  }
+  if (tabFull) {
+    tabFull.classList.toggle('is-active', isFull);
+    tabFull.setAttribute('aria-selected', String(isFull));
+  }
 
   const takeawaysHtml = (sp.takeaways || []).map((t, i) => `
     <div class="speech-summary-item">
@@ -1148,56 +1219,79 @@ function openSpeechModal(speechId) {
     </div>
   ` : '';
 
-  bodyEl.innerHTML = `
-    <!-- Metadata Card -->
-    <div class="speech-meta-card">
-      <div><strong class="text-ink">행사명:</strong> ${escapeHtml(sp.event)}</div>
-      <div><strong class="text-ink">일시 · 장소:</strong> ${escapeHtml(sp.date)} · ${escapeHtml(sp.location)}</div>
-      <div><strong class="text-ink">말씀자 · 읽기 시간:</strong> ${escapeHtml(sp.speaker)} · ${escapeHtml(sp.readTime)} (오프라인 지원)</div>
-    </div>
-
-    <!-- 30-Second Key Takeaways -->
-    <section class="speech-summary-card space-y-2.5">
-      <div class="pilgrimage-section-label">${ICONS.sparkle}<span>30초 핵심 요약 (4가지 포인트)</span></div>
-      <div class="space-y-2">${takeawaysHtml}</div>
-    </section>
-
-    <!-- Key Quotes -->
-    <section class="space-y-2">
-      <div class="pilgrimage-section-label">${ICONS.bookOpen}<span>핵심 말씀 하이라이트</span></div>
-      <div class="space-y-2">${keyQuotesHtml}</div>
-    </section>
-
-    <!-- Full Transcript E-Book Canvas -->
-    <section class="space-y-2">
-      <div class="flex items-center justify-between gap-2 px-0.5">
-        <div class="pilgrimage-section-label" style="margin-bottom:0">${ICONS.bookOpen}<span>말씀 전문</span></div>
-        <span class="text-[11px] font-semibold text-cap">위 ‘가’ 버튼으로 글자 크기 조절</span>
+  if (!isFull) {
+    bodyEl.innerHTML = `
+      <div class="speech-meta-card">
+        <div><strong class="text-ink">행사명:</strong> ${escapeHtml(sp.event)}</div>
+        <div><strong class="text-ink">일시 · 장소:</strong> ${escapeHtml(sp.date)} · ${escapeHtml(sp.location)}</div>
+        <div><strong class="text-ink">말씀자 · 읽기 시간:</strong> ${escapeHtml(sp.speaker)} · ${escapeHtml(sp.readTime)} (오프라인 지원)</div>
       </div>
+
+      <section class="speech-summary-card space-y-2.5">
+        <div class="pilgrimage-section-label">${ICONS.sparkle}<span>30초 핵심 요약 (4가지 포인트)</span></div>
+        <div class="space-y-2">${takeawaysHtml}</div>
+      </section>
+
+      <section class="space-y-2">
+        <div class="pilgrimage-section-label">${ICONS.bookOpen}<span>핵심 말씀 하이라이트</span></div>
+        <div class="space-y-2">${keyQuotesHtml}</div>
+      </section>
+
+      <button type="button" onclick="setSpeechTab('full')" class="pilgrimage-day-jump w-full min-h-[48px]">
+        ${ICONS.bookOpen}<span>말씀 전문 전체 읽기 (${sp.readTime})</span>${ICONS.chevRight}
+      </button>
+    `;
+  } else {
+    bodyEl.innerHTML = `
+      <div class="speech-meta-card">
+        <div><strong class="text-ink">${escapeHtml(sp.event)}</strong></div>
+        <div>${escapeHtml(sp.date)} · ${escapeHtml(sp.location)} · ${escapeHtml(sp.speaker)}</div>
+      </div>
+
       <div class="speech-paper">
         ${paragraphsHtml}
         ${songHtml}
       </div>
-    </section>
-  `;
+
+      <button type="button" onclick="setSpeechTab('summary')" class="pilgrimage-footer-btn">
+        ${ICONS.chevLeft}<span>30초 요약 · 핵심 말씀으로 돌아가기</span>
+      </button>
+    `;
+  }
 
   footerEl.innerHTML = `
-    <div class="grid grid-cols-1 xs:grid-cols-2 gap-2">
+    <div class="speech-footer-grid">
       <button type="button" onclick="copySpeechQuotes('${sp.id}')"
-        class="min-h-[44px] px-3 rounded-xl border border-border bg-bg text-ink font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-        ${ICONS.copy}<span>핵심 말씀 복사</span>
+        class="min-h-[44px] px-2.5 rounded-xl border border-border bg-bg text-ink font-bold text-xs flex items-center justify-center gap-1">
+        ${ICONS.copy}<span>말씀 복사</span>
+      </button>
+      <button type="button" onclick="shareSpeechLink('${sp.id}')"
+        class="min-h-[44px] px-2.5 rounded-xl border border-border bg-bg text-cobalt font-bold text-xs flex items-center justify-center gap-1">
+        ${ICONS.external}<span>링크 공유</span>
       </button>
       ${otherSp ? `
-        <button type="button" onclick="openSpeechModal('${otherSp.id}')"
-          class="min-h-[44px] px-3 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-          <span>${otherSp.id === 'vienna_2015' ? '2015년 50주년 말씀' : '2018년 축승회 말씀'}</span>${ICONS.chevRight}
+        <button type="button" onclick="openSpeechModal('${otherSp.id}', '${state.speechTab}')"
+          class="speech-footer-switch min-h-[44px] px-3 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-xs flex items-center justify-center gap-1">
+          <span>${otherSp.id === 'vienna_2015' ? '2015년 말씀' : '2018년 말씀'}</span>${ICONS.chevRight}
         </button>
       ` : ''}
     </div>
   `;
 
-  openOverlay('speech');
   bodyEl.scrollTop = 0;
+  requestAnimationFrame(updateSpeechProgress);
+}
+
+function openSpeechModal(speechId, initialTab) {
+  const sp = PILGRIMAGE_SPEECHES[speechId];
+  if (!sp) return;
+  state.modalSpeechId = speechId;
+  if (initialTab === 'full' || initialTab === 'summary') state.speechTab = initialTab;
+  else state.speechTab = 'summary';
+  renderSpeechModalContent(speechId);
+  openOverlay('speech');
+  const closeBtn = document.getElementById('speech-close-btn');
+  if (closeBtn && typeof closeBtn.focus === 'function') setTimeout(() => closeBtn.focus(), 40);
 }
 
 // =========================================================================
@@ -1581,7 +1675,7 @@ function renderPilgrimageCard(dayData) {
     </div>
   ` : '';
 
-  const photoHtml = story.photo_placeholder ? `
+  const photoHtml = (story.hasPhoto && story.photo_placeholder) ? `
     <div class="pilgrimage-photo-wrap" data-pilgrimage-photo onclick="openPilgrimageLightbox('${story.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPilgrimageLightbox('${story.id}')}" role="button" tabindex="0">
       <img src="${escapeHtml(story.photo_placeholder)}" alt="${escapeHtml(story.title)}"
         data-pilgrimage-img="${story.id}" decoding="async"
@@ -1591,6 +1685,8 @@ function renderPilgrimageCard(dayData) {
     </div>
   ` : '';
 
+  const isDone = Boolean(state.pilgrimageRead[story.id]);
+
   return `
     <section class="pilgrimage-card" aria-label="성지순례 역사 및 말씀">
       <button type="button" id="col-btn-${key}" onclick="toggleCollapsible('${key}')" aria-expanded="${open}"
@@ -1599,6 +1695,7 @@ function renderPilgrimageCard(dayData) {
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="pilgrimage-eyebrow">${ICONS.bookOpen}<span>성지순례 역사 및 말씀</span></span>
             <span class="pilgrimage-region-tag">${escapeHtml(story.dayLabel)} · ${escapeHtml(story.region)}</span>
+            ${isDone ? `<span class="pilgrimage-core-badge">${ICONS.check}<span>묵상 완료</span></span>` : ''}
           </div>
           <h3 class="text-sm xs:text-base sm:text-lg font-extrabold text-ink leading-snug">${escapeHtml(story.title)}</h3>
           <div id="col-sum-${key}" class="${open ? 'hidden' : 'block'} text-xs text-sub font-medium line-clamp-1">${escapeHtml((story.history && story.history[0]) || '')}</div>
@@ -1618,9 +1715,14 @@ function renderPilgrimageCard(dayData) {
           ${quotesHtml}
           ${speechBtnsHtml}
           ${meditationHtml}
-          <button type="button" onclick="goToGuideSection('pilgrimage')" class="pilgrimage-footer-btn">
-            <span>유럽·동유럽 섭리 전체 연표 보기</span>${ICONS.chevRight}
-          </button>
+          <div class="pilgrimage-action-row">
+            <button type="button" onclick="togglePilgrimageRead('${story.id}')" class="pilgrimage-stamp-btn ${isDone ? 'is-done' : ''}" aria-pressed="${isDone}">
+              ${ICONS.check}<span>${isDone ? '이 구간 묵상 완료' : '이 구간 묵상 완료 표시'}</span>
+            </button>
+            <button type="button" onclick="goToGuideSection('pilgrimage')" class="pilgrimage-footer-btn">
+              <span>유럽·동유럽 섭리 전체 연표 보기</span>${ICONS.chevRight}
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -2105,11 +2207,34 @@ function updateWalletField(key, val) {
   saveWallet();
 }
 
+function renderTimelineQuoteInner(t, expanded) {
+  const q = t.quote;
+  const hasPreview = Boolean(q.preview);
+  const body = (hasPreview && !expanded)
+    ? `<p class="pilgrimage-quote-text">“${escapeHtml(q.preview)}”</p>`
+    : renderQuoteParagraphs(q.text);
+  const toggleBtn = hasPreview ? `
+    <button type="button" onclick="toggleTimelineQuote('${t.id}')" class="pilgrimage-quote-expand-btn">
+      <span>${expanded ? '요약으로 접기' : '나비작전 말씀 전문 펼쳐보기'}</span>
+      <span class="transition-transform ${expanded ? 'rotate-180' : ''}">${ICONS.chevDown}</span>
+    </button>
+  ` : '';
+  return `
+    <div class="pilgrimage-quote-badge">${ICONS.sparkle}<span>참부모님 말씀</span></div>
+    ${body}
+    ${toggleBtn}
+    <footer class="pilgrimage-quote-source">— ${escapeHtml(q.source)}</footer>
+  `;
+}
+
 function renderGuide() {
   let bodyHtml = '';
 
   if (state.guideSection === 'pilgrimage') {
     const fontLabel = state.fontSize === 'xlarge' ? '글자 최대' : state.fontSize === 'large' ? '글자 크게' : '글자 키우기';
+    const doneCount = PILGRIMAGE_STORY_LIST.filter(s => Boolean(state.pilgrimageRead[s.id])).length;
+    const totalStages = PILGRIMAGE_STORY_LIST.length;
+    const progressPct = Math.round((doneCount / totalStages) * 100);
 
     const stepperHtml = PILGRIMAGE_TIMELINE.map(t => `
       <button type="button" onclick="scrollToPilgrimageChapter('${t.id}')" class="pilgrimage-step-pill">
@@ -2121,6 +2246,7 @@ function renderGuide() {
     const chapterCardsHtml = PILGRIMAGE_TIMELINE.map((t, idx) => {
       const isLast = idx === PILGRIMAGE_TIMELINE.length - 1;
       const jumpDay = t.relatedDays && t.relatedDays.length ? t.relatedDays[0] : null;
+      const expanded = Boolean(state.expandedQuotes[t.id]);
       return `
         <article id="chapter-${t.id}" class="pilgrimage-chapter-card space-y-3">
           <div class="flex items-start gap-2.5">
@@ -2131,37 +2257,29 @@ function renderGuide() {
                 <span class="pilgrimage-region-tag">${t.flags || ''} ${escapeHtml(t.region)}</span>
               </div>
               <h3 class="text-base sm:text-lg font-extrabold text-ink leading-snug">${escapeHtml(t.title)}</h3>
+              ${t.corePoint ? `<span class="pilgrimage-core-badge">${escapeHtml(t.corePoint)}</span>` : ''}
             </div>
           </div>
-
-          ${t.takeaway ? `
-            <div class="pilgrimage-takeaway">
-              <span class="pilgrimage-takeaway-label">핵심 한 줄</span>${escapeHtml(t.takeaway)}
-            </div>
-          ` : ''}
 
           <p class="pilgrimage-prose">${escapeHtml(t.summary)}</p>
 
           ${t.quote ? `
-            <blockquote class="pilgrimage-quote-box">
-              <div class="pilgrimage-quote-badge">${ICONS.sparkle}<span>참부모님 말씀</span></div>
-              ${renderQuoteParagraphs(t.quote.text)}
-              <footer class="pilgrimage-quote-source">— ${escapeHtml(t.quote.source)}</footer>
+            <blockquote id="tl-quote-wrap-${t.id}" class="pilgrimage-quote-box">
+              ${renderTimelineQuoteInner(t, expanded)}
             </blockquote>
           ` : ''}
 
           ${(t.speechId || jumpDay) ? `
-            <div class="pt-1 flex flex-wrap items-center justify-end gap-2">
+            <div class="pilgrimage-action-row">
               ${t.speechId && PILGRIMAGE_SPEECHES[t.speechId] ? `
-                <button type="button" onclick="openSpeechModal('${t.speechId}')"
-                  class="pilgrimage-day-jump w-full xs:w-auto">
-                  ${ICONS.bookOpen}<span>말씀 전문 · 핵심 요약 읽기</span>${ICONS.chevRight}
+                <button type="button" onclick="openSpeechModal('${t.speechId}')" class="pilgrimage-day-jump">
+                  ${ICONS.bookOpen}<span>${escapeHtml(t.speechLabel || '말씀 전문 읽기')}</span>${ICONS.chevRight}
                 </button>
               ` : ''}
               ${jumpDay ? `
                 <button type="button" onclick="state.activeTab='itinerary'; selectDay(${jumpDay})"
-                  class="${t.speechId ? 'pilgrimage-footer-btn xs:w-auto' : 'pilgrimage-day-jump w-full xs:w-auto'}">
-                  <span>${escapeHtml(t.jumpLabel || `Day ${jumpDay} 일정 보기`)}</span>${ICONS.chevRight}
+                  class="${t.speechId ? 'pilgrimage-footer-btn' : 'pilgrimage-day-jump'}">
+                  <span>${escapeHtml(t.jumpLabel || `Day ${jumpDay} 일정`)}</span>${ICONS.chevRight}
                 </button>
               ` : ''}
             </div>
@@ -2176,18 +2294,35 @@ function renderGuide() {
     }).join('');
 
     const storyIndexHtml = PILGRIMAGE_STORY_LIST.map(s => {
+      const isDone = Boolean(state.pilgrimageRead[s.id]);
       const highlightText = s.meditation
         ? s.meditation
         : (s.quotes && s.quotes[0] ? `“${s.quotes[0].text}”` : '');
       const highlightTitle = s.meditation ? '이곳에서의 묵상 포인트' : '대표 말씀';
+      const speechQuickLinks = (s.speechIds && s.speechIds.length) ? `
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          ${s.speechIds.map(sid => {
+            const sp = PILGRIMAGE_SPEECHES[sid];
+            if (!sp) return '';
+            return `
+              <button type="button" onclick="openSpeechModal('${sp.id}')" class="pilgrimage-quote-expand-btn" style="margin-top:0">
+                ${ICONS.bookOpen}<span>${sp.id === 'vienna_2015' ? '2015년 말씀 전문' : '2018년 축승회 전문'}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
       return `
         <article class="pilgrimage-card p-4 xs:p-5 space-y-3 flex flex-col justify-between">
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <span class="pilgrimage-eyebrow">${escapeHtml(s.stageNo || s.dayLabel)}</span>
-              <span class="pilgrimage-region-tag">${s.flags || ''} ${escapeHtml(s.dayLabel)}</span>
+              <button type="button" onclick="togglePilgrimageRead('${s.id}')" class="pilgrimage-stamp-btn ${isDone ? 'is-done' : ''}" aria-pressed="${isDone}">
+                ${ICONS.check}<span>${isDone ? '묵상 완료' : '묵상 체크'}</span>
+              </button>
             </div>
-            <div class="text-xs font-bold text-sub">${escapeHtml(s.region)}</div>
+            <div class="text-xs font-bold text-sub">${s.flags || ''} ${escapeHtml(s.dayLabel)} · ${escapeHtml(s.region)}</div>
             <h4 class="text-base font-extrabold text-ink leading-snug">${escapeHtml(s.title)}</h4>
             <p class="text-xs xs:text-sm text-sub leading-relaxed">${escapeHtml((s.history && s.history[0]) || '')}</p>
             ${highlightText ? `
@@ -2196,6 +2331,7 @@ function renderGuide() {
                 <p class="text-xs leading-relaxed">${escapeHtml(highlightText)}</p>
               </div>
             ` : ''}
+            ${speechQuickLinks}
           </div>
           <button type="button" onclick="state.activeTab='itinerary'; selectDay(${s.days[0]})" class="pilgrimage-footer-btn">
             <span>${escapeHtml(s.dayLabel)} 일정 · 말씀 열기</span>${ICONS.chevRight}
@@ -2216,9 +2352,9 @@ function renderGuide() {
     `;
 
     bodyHtml = `
-      <div class="pilgrimage-page-wrap space-y-5">
-        <!-- Hero Story Introduction + 4-Step Quick Flow -->
-        <section class="pilgrimage-hero-banner space-y-4">
+      <div class="pilgrimage-page-wrap space-y-4 sm:space-y-5">
+        <!-- Compact Hero Introduction + 4-Step Quick Flow -->
+        <section class="pilgrimage-hero-banner space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="pilgrimage-hero-pill">${ICONS.bookOpen}<span>누구나 쉽게 읽는 성지순례 이야기</span></span>
             <button type="button" onclick="cycleFontSize()" class="pilgrimage-font-helper" aria-label="글자 크기 변경">
@@ -2226,19 +2362,16 @@ function renderGuide() {
             </button>
           </div>
 
-          <div class="space-y-1.5">
+          <div class="space-y-1">
             <h2 class="text-lg xs:text-xl sm:text-2xl font-extrabold text-white leading-snug">
               참부모님 유럽·동유럽 순회 역사 및 말씀
             </h2>
             <p class="text-xs xs:text-sm text-slate-200 leading-relaxed">
-              1965년 유럽 선교의 첫 출발부터, 철의 장막 너머 지켜낸 ‘나비작전’ 지하선교, 2015년 50주년 순회와 2018년 평화의 메시지까지 — 아래 4가지 이야기를 순서대로 천천히 따라가 보세요.
+              1965년 첫 출발부터 냉전기 ‘나비작전’, 2015·2018년 비엔나 말씀까지 4가지 이야기를 따라가 보세요.
             </p>
           </div>
 
-          <div class="space-y-1.5 pt-1">
-            <div class="text-[11px] font-bold text-blue-200">원하는 시기를 누르면 바로 이동합니다</div>
-            <div class="pilgrimage-stepper-grid">${stepperHtml}</div>
-          </div>
+          <div class="pilgrimage-stepper-grid">${stepperHtml}</div>
         </section>
 
         <!-- STEP 1: Chronological Story Chapters -->
@@ -2246,18 +2379,29 @@ function renderGuide() {
           <div class="pilgrimage-section-head">
             <span class="pilgrimage-step-kicker">${ICONS.bookOpen}<span>STEP 1 · 시간 순서로 읽는 이야기</span></span>
             <h3 class="text-base sm:text-lg font-extrabold text-ink">유럽·동유럽 섭리 4가지 핵심 장면</h3>
-            <p class="text-xs xs:text-sm text-sub">위에서 아래로 물 흐르듯 읽어 내려가시면 이번 성지순례의 의미가 한눈에 들어옵니다.</p>
+            <p class="text-xs xs:text-sm text-sub">위에서 아래로 천천히 읽어 내려가시면 이번 성지순례의 의미가 자연스럽게 이어집니다.</p>
           </div>
           <div class="space-y-2">${chapterCardsHtml}</div>
         </section>
 
-        <!-- STEP 2: Connecting History to Our 5-Country Route -->
+        <!-- STEP 2: Connecting History to Our 5-Country Route + Reflection Progress -->
         <section class="space-y-3 pt-1">
           <div class="pilgrimage-section-head">
             <span class="pilgrimage-step-kicker">${ICONS.compass}<span>STEP 2 · 이번 여정과 연결하기</span></span>
             <h3 class="text-base sm:text-lg font-extrabold text-ink">우리가 걷는 5개국 성지순례 4구간</h3>
-            <p class="text-xs xs:text-sm text-sub">구간 카드를 누르면 해당 날짜의 일정과 성지순례 말씀으로 바로 이동합니다.</p>
+            <p class="text-xs xs:text-sm text-sub">각 구간을 읽고 묵상 완료를 체크하며 성지순례를 준비해 보세요.</p>
           </div>
+
+          <div class="pilgrimage-progress-bar">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="text-ink">성지순례 묵상 진행 현황</span>
+              <span class="text-cobalt">${doneCount} / ${totalStages} 구간 완료 (${progressPct}%)</span>
+            </div>
+            <div class="pilgrimage-progress-track">
+              <div class="pilgrimage-progress-fill" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 fold:grid-cols-2 gap-3.5">${storyIndexHtml}</div>
         </section>
 
@@ -2266,8 +2410,8 @@ function renderGuide() {
           ${renderCollapsibleCard({
             key: 'guidePilgrimageGlossary',
             titleHtml: '<h3 class="text-sm xs:text-base font-extrabold text-ink">STEP 3 · 처음 접하는 용어 쉽게 알기</h3>',
-            badgeHtml: '<span class="pilgrimage-region-tag">핵심 4가지</span>',
-            summaryText: '성지 택정 · 나비작전 · CARP 세계대회 · 유엔 제5사무국 쉬운 해설 보기',
+            badgeHtml: '<span class="pilgrimage-region-tag">핵심 6가지</span>',
+            summaryText: '성지 택정 · 나비작전 · CARP · 유엔 제5사무국 · 돌감람나무 · 종족 메시아',
             defaultOpen: true,
             bodyHtml: glossaryBodyHtml
           })}
@@ -2279,7 +2423,7 @@ function renderGuide() {
             <div class="text-xs font-bold text-blue-200">성지순례 준비 완료 · 오프라인 100% 지원</div>
             <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug">이제 실제 10일 동선과 일정을 함께 살펴볼까요?</h3>
             <p class="text-xs xs:text-sm text-slate-200 leading-relaxed">
-              일정 탭의 Day 2~Day 8 상단에서도 이동 중에 언제든 성지순례 역사와 말씀을 다시 펼쳐 보실 수 있습니다.
+              일정 탭의 Day 2~Day 8 상단에서도 이동 중에 언제든 성지순례 역사와 말씀 전문을 다시 펼쳐 보실 수 있습니다.
             </p>
           </div>
           <div class="grid grid-cols-1 xs:grid-cols-2 gap-2">
@@ -2665,13 +2809,15 @@ function renderGuide() {
 
   return `
     <div class="fade-in space-y-4 sm:space-y-5">
-      <div class="bg-surface border border-border rounded-2xl shadow-card p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar" data-no-day-swipe="true">
-        ${subTabs.map(t => `
-          <button type="button" onclick="setGuideSection('${t.id}')"
-            class="shrink-0 min-h-[42px] px-3 sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
-              state.guideSection === t.id ? 'bg-navy text-white' : 'text-sub hover:text-ink hover:bg-bg'
-            }">${t.label}</button>
-        `).join('')}
+      <div class="guide-subtabs-wrap bg-surface border border-border rounded-2xl shadow-card p-1.5" data-no-day-swipe="true">
+        <div id="guide-subtabs-rail" class="guide-subtabs-rail flex items-center gap-1 overflow-x-auto no-scrollbar">
+          ${subTabs.map(t => `
+            <button type="button" id="guide-subtab-${t.id}" onclick="setGuideSection('${t.id}')"
+              class="shrink-0 min-h-[42px] px-3 sm:px-3.5 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
+                state.guideSection === t.id ? 'bg-navy text-white' : 'text-sub hover:text-ink hover:bg-bg'
+              }">${t.label}</button>
+          `).join('')}
+        </div>
       </div>
       ${bodyHtml}
     </div>
@@ -2905,6 +3051,16 @@ function syncNavigation() {
   });
 }
 
+function scrollActiveGuideTabIntoView(secId) {
+  requestAnimationFrame(() => {
+    const btn = document.getElementById(`guide-subtab-${secId}`);
+    const rail = document.getElementById('guide-subtabs-rail');
+    if (btn && rail) {
+      rail.scrollTo({ left: Math.max(0, btn.offsetLeft - (rail.clientWidth - btn.clientWidth) / 2), behavior: 'smooth' });
+    }
+  });
+}
+
 function render() {
   const main = document.getElementById('main-content');
   if (!main) return;
@@ -2928,6 +3084,7 @@ function render() {
     destroyLeafletMap();
     main.innerHTML = renderGuide();
     if (state.guideSection === 'currency') updateCurrencyResultDom();
+    scrollActiveGuideTabIntoView(state.guideSection);
   }
   syncNavigation();
 }
@@ -3009,7 +3166,8 @@ window.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
   }
 
-  // Deep-link hash support: #home, #itinerary-7-svg, #checklist, #guide-currency, #guide-sos, #guide-wallet, #dark-...
+  // Deep-link hash support: #home, #itinerary-7-svg, #checklist, #guide-currency, #speech-vienna_2015, #dark-...
+  let initialSpeechId = null;
   if (location.hash) {
     let h = location.hash.slice(1);
     if (h.startsWith('dark-')) {
@@ -3018,17 +3176,25 @@ window.addEventListener('DOMContentLoaded', () => {
       syncThemeIcon();
       h = h.slice(5);
     }
-    const m = h.match(/^(home|itinerary|checklist|guide)(?:-([a-z0-9]+))?(?:-(svg|leaflet))?$/);
-    if (m) {
-      state.activeTab = m[1];
-      if (m[1] === 'itinerary' && m[2]) state.selectedDay = Math.min(10, Math.max(1, parseInt(m[2], 10)));
-      if (m[1] === 'guide' && m[2]) state.guideSection = m[2];
-      if (m[3]) state.mapEngine = m[3];
+    const sm = h.match(/^speech-([a-z0-9_]+)$/);
+    if (sm && PILGRIMAGE_SPEECHES[sm[1]]) {
+      state.activeTab = 'guide';
+      state.guideSection = 'pilgrimage';
+      initialSpeechId = sm[1];
+    } else {
+      const m = h.match(/^(home|itinerary|checklist|guide)(?:-([a-z0-9]+))?(?:-(svg|leaflet))?$/);
+      if (m) {
+        state.activeTab = m[1];
+        if (m[1] === 'itinerary' && m[2]) state.selectedDay = Math.min(10, Math.max(1, parseInt(m[2], 10)));
+        if (m[1] === 'guide' && m[2]) state.guideSection = m[2];
+        if (m[3]) state.mapEngine = m[3];
+      }
     }
   }
 
   applyFontSize(state.fontSize);
   updateNetworkUI();
   render();
+  if (initialSpeechId) openSpeechModal(initialSpeechId, 'summary');
   setInterval(updateClocks, 1000);
 });
