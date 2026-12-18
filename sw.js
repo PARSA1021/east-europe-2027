@@ -1,8 +1,13 @@
-const CACHE_NAME = 'east-europe-2027-v7';
+const CACHE_NAME = 'east-europe-2027-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './styles/tailwind.css',
+  './styles/app.css',
+  './data/travel-data.js',
+  './data/pilgrimage-data.js',
+  './js/app.js',
   './icon.svg',
   './icon-192.png',
   './icon-512.png'

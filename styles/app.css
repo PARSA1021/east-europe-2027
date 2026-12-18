@@ -1,0 +1,1060 @@
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --header-h: 56px;
+  --rail-w: 64px;
+  --font-scale: 1;
+
+  /* Light Semantic Palette */
+  --c-bg: 244 246 249;
+  --c-surface: 255 255 255;
+  --c-border: 229 232 235;
+  --c-ink: 25 31 40;
+  --c-sub: 78 89 104;
+  --c-cap: 139 149 161;
+  --c-navy: 27 54 93;
+  --c-navy-dark: 19 39 68;
+  --c-navy-tint: 238 242 247;
+  --c-cobalt: 37 99 235;
+  --c-cobalt-dark: 29 78 216;
+  --c-cobalt-tint: 239 246 255;
+  --c-coral: 232 93 63;
+  --c-coral-tint: 254 242 240;
+
+  /* SVG Route Map Tokens (Light) */
+  --svg-bg-1: #EEF4FA;
+  --svg-bg-2: #E4ECF4;
+  --svg-grid: #D5E2EE;
+  --svg-land-a: #FFFFFF;
+  --svg-land-b: #F8FAFC;
+  --svg-land-stroke: #CBD5E1;
+  --svg-river: #BFDBFE;
+  --svg-country: #94A3B8;
+  --svg-pill-bg: #FFFFFF;
+  --svg-pill-stroke: #CBD5E1;
+  --svg-pill-text: #1E293B;
+  --svg-node-text: #475569;
+  --svg-legend-bg: #FFFFFF;
+  --svg-legend-text: #334155;
+  --svg-legend-sub: #64748B;
+  --svg-route-base: #94A3B8;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: 11 18 32;
+  --c-surface: 19 28 46;
+  --c-border: 38 52 78;
+  --c-ink: 241 245 249;
+  --c-sub: 203 213 225;
+  --c-cap: 148 163 184;
+  --c-navy: 38 78 134;
+  --c-navy-dark: 29 62 110;
+  --c-navy-tint: 25 40 68;
+  --c-cobalt: 37 99 235;
+  --c-cobalt-dark: 29 78 216;
+  --c-cobalt-tint: 22 40 76;
+  --c-coral: 232 93 63;
+  --c-coral-tint: 64 27 27;
+
+  /* SVG Route Map Tokens (Dark) */
+  --svg-bg-1: #0E1729;
+  --svg-bg-2: #12203A;
+  --svg-grid: #1F3252;
+  --svg-land-a: #1A2942;
+  --svg-land-b: #16233A;
+  --svg-land-stroke: #334A70;
+  --svg-river: #1E40AF;
+  --svg-country: #64748B;
+  --svg-pill-bg: #1E293B;
+  --svg-pill-stroke: #475569;
+  --svg-pill-text: #F1F5F9;
+  --svg-node-text: #CBD5E1;
+  --svg-legend-bg: #131C2E;
+  --svg-legend-text: #E2E8F0;
+  --svg-legend-sub: #94A3B8;
+  --svg-route-base: #64748B;
+}
+
+/* Accessible accent text contrast in Dark Mode */
+html[data-theme="dark"] .text-cobalt { color: #7DB4FF !important; }
+html[data-theme="dark"] .text-coral { color: #FF8A70 !important; }
+html[data-theme="dark"] .text-navy { color: #93C5FD !important; }
+html[data-theme="dark"] .shadow-card { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); }
+html[data-theme="dark"] .img-skeleton {
+  background: linear-gradient(90deg, #1E293B 25%, #27364F 50%, #1E293B 75%);
+  background-size: 200% 100%;
+}
+html[data-theme="dark"] .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14) !important; }
+html[data-theme="dark"] .border-emerald-200 { border-color: rgba(52, 211, 153, 0.32) !important; }
+html[data-theme="dark"] .text-emerald-700 { color: #6EE7B7 !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
+  letter-spacing: -0.02em;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  transition: font-size 0.15s ease-out, background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (max-width: 359px) {
+  html { font-size: calc(14.5px * min(var(--font-scale), 1.18)); }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
+  line-height: 1.58;
+  overflow-x: clip;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  overscroll-behavior-y: none;
+}
+
+button, a, [role="button"] { touch-action: manipulation; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* =========================================================================
+   ADAPTIVE MULTI-DEVICE LAYOUT ENGINE
+   ========================================================================= */
+.mobile-bottom-nav {
+  display: block;
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+.landscape-rail { display: none; }
+.desktop-header-nav { display: none; }
+.desktop-day-grid { display: none; }
+
+.app-header {
+  padding-top: var(--safe-top);
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+.app-main-wrap {
+  padding-left: calc(0.875rem + var(--safe-left));
+  padding-right: calc(0.875rem + var(--safe-right));
+  padding-bottom: calc(5.75rem + var(--safe-bottom));
+}
+
+@media (max-width: 359px) {
+  .app-main-wrap {
+    padding-left: calc(0.625rem + var(--safe-left));
+    padding-right: calc(0.625rem + var(--safe-right));
+  }
+  .hide-xs-narrow { display: none !important; }
+}
+
+/* Smartphone Landscape & Short Height (Galaxy Flip Flex / iPhone Landscape) */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root { --header-h: 48px; }
+  .mobile-bottom-nav { display: none !important; }
+  .desktop-header-nav { display: none !important; }
+  .landscape-rail {
+    display: flex !important;
+    width: calc(var(--rail-w) + var(--safe-left));
+    padding-left: var(--safe-left);
+  }
+  .app-header, .offline-banner-wrap, .kakao-banner-wrap {
+    padding-left: calc(var(--rail-w) + var(--safe-left));
+  }
+  .app-header-inner {
+    min-height: 48px !important;
+    padding-top: 0.25rem !important;
+    padding-bottom: 0.25rem !important;
+  }
+  .app-main-wrap {
+    padding-left: calc(var(--rail-w) + 0.875rem + var(--safe-left));
+    padding-right: calc(0.875rem + var(--safe-right));
+    padding-top: 0.5rem !important;
+    padding-bottom: calc(1.25rem + var(--safe-bottom));
+  }
+  .itinerary-adaptive-grid {
+    display: grid !important;
+    grid-template-columns: minmax(250px, 42%) minmax(0, 1fr) !important;
+    gap: 0.875rem !important;
+    align-items: start !important;
+  }
+  .itinerary-master-col {
+    position: sticky !important;
+    top: calc(var(--header-h) + 0.5rem) !important;
+  }
+  .mobile-sticky-daybar {
+    position: static !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0.25rem !important;
+    background: transparent !important;
+    border-bottom: 0 !important;
+    backdrop-filter: none !important;
+  }
+  #leaflet-map { height: 210px !important; }
+}
+
+/* Foldable Unfolded / Tablet / Tri-Fold / Desktop */
+@media (min-width: 680px) and (min-height: 521px) {
+  .mobile-bottom-nav { display: none !important; }
+  .landscape-rail { display: none !important; }
+  .desktop-header-nav { display: flex !important; }
+  .app-main-wrap {
+    padding-left: calc(1.25rem + var(--safe-left));
+    padding-right: calc(1.25rem + var(--safe-right));
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* Master-Detail Itinerary Split (900px+ Foldables / Tri-Fold / Tablets / Desktop) */
+@media (min-width: 900px) and (min-height: 521px) {
+  .itinerary-adaptive-grid {
+    display: grid;
+    grid-template-columns: minmax(340px, 5fr) minmax(0, 7fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .itinerary-master-col {
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+  }
+  .mobile-sticky-daybar { display: none !important; }
+  .desktop-day-grid { display: block !important; }
+  .mobile-map-collapse-btn { display: none !important; }
+  .map-body-wrap { display: block !important; }
+}
+
+/* Foldable Hinge Awareness */
+@media (horizontal-viewport-segments: 2) {
+  .itinerary-adaptive-grid,
+  .fold-hinge-grid {
+    display: grid !important;
+    grid-template-columns: env(viewport-segment-width 0 0) 1fr !important;
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 16px) !important;
+  }
+}
+
+/* Mobile Sticky Day Bar */
+.mobile-sticky-daybar {
+  position: sticky;
+  top: calc(var(--header-h) + var(--safe-top));
+  z-index: 25;
+  margin-left: calc(-0.875rem - var(--safe-left));
+  margin-right: calc(-0.875rem - var(--safe-right));
+  padding-left: calc(0.875rem + var(--safe-left));
+  padding-right: calc(0.875rem + var(--safe-right));
+}
+@media (max-width: 359px) {
+  .mobile-sticky-daybar {
+    margin-left: calc(-0.625rem - var(--safe-left));
+    margin-right: calc(-0.625rem - var(--safe-right));
+    padding-left: calc(0.625rem + var(--safe-left));
+    padding-right: calc(0.625rem + var(--safe-right));
+  }
+}
+
+/* Skeleton Shimmer & Transitions */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.img-skeleton {
+  background: linear-gradient(90deg, #E9EDF2 25%, #F4F6F9 50%, #E9EDF2 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeUp 0.18s ease-out; }
+
+/* SVG Route Map Animated Flow & Pulse */
+@keyframes routeFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.route-active-flow {
+  stroke-dasharray: 8 4;
+  animation: routeFlow 1.1s linear infinite;
+}
+@keyframes pinPulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(2.05); opacity: 0; }
+  100% { transform: scale(2.05); opacity: 0; }
+}
+.svg-pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinPulse 1.9s ease-out infinite;
+}
+.svg-city-node { cursor: pointer; }
+.svg-city-node:hover .svg-city-label-bg { filter: brightness(0.95); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sheet-scroll {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Leaflet Custom Markers */
+.leaflet-container {
+  font-family: 'Pretendard', -apple-system, sans-serif !important;
+  z-index: 10 !important;
+  background: rgb(var(--c-bg)) !important;
+}
+.city-marker-wrapper { background: transparent !important; border: none !important; }
+.city-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+  border: 1.5px solid #FFFFFF;
+  transform: translate(-50%, -125%);
+  transition: transform 0.15s ease;
+}
+.city-pill:hover { transform: translate(-50%, -125%) scale(1.06); }
+.city-pill-below { transform: translate(-50%, 38%); }
+.city-pill-below:hover { transform: translate(-50%, 38%) scale(1.06); }
+.city-pill-active { background: #1B365D; color: #FFFFFF; border-color: #FFFFFF; }
+.city-pill-highlight { background: #E85D3F; color: #FFFFFF; border-color: #FFFFFF; }
+.city-pill-day { font-size: 10px; font-weight: 800; opacity: 0.88; }
+.city-dot-compact {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #4E5968;
+  border: 2px solid #94A3B8;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+  transform: translate(-50%, -50%);
+}
+
+/* =========================================================================
+   PILGRIMAGE HISTORY & WORDS (DEEP NAVY #1B365D + GOLD/IVORY ACCENT)
+   ========================================================================= */
+.pilgrimage-card {
+  background: linear-gradient(180deg, #FDFBF5 0%, #F7F2E6 100%);
+  border: 1.5px solid #D5BC84;
+  border-top: 4px solid #1B365D;
+  border-radius: 1rem;
+  box-shadow: 0 3px 14px rgba(27, 54, 93, 0.08);
+  overflow: hidden;
+}
+.pilgrimage-card-btn {
+  width: 100%;
+  text-align: left;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+@media (min-width: 360px) {
+  .pilgrimage-card-btn { padding: 1.125rem 1.25rem; }
+}
+.pilgrimage-card-btn:hover { background: rgba(27, 54, 93, 0.035); }
+.pilgrimage-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background: #1B365D;
+  color: #F7E8C3;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.pilgrimage-region-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.5rem;
+  background: rgba(184, 146, 74, 0.15);
+  border: 1px solid rgba(184, 146, 74, 0.38);
+  color: #7A5B1F;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pilgrimage-toggle-chip {
+  flex-shrink: 0;
+  min-height: 30px;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  background: rgba(27, 54, 93, 0.08);
+  border: 1px solid rgba(27, 54, 93, 0.18);
+  color: #1B365D;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 0.125rem;
+}
+.pilgrimage-card-body {
+  padding: 0 1rem 1rem 1rem;
+  border-top: 1px solid rgba(184, 146, 74, 0.28);
+}
+@media (min-width: 360px) {
+  .pilgrimage-card-body { padding: 0 1.25rem 1.25rem 1.25rem; }
+}
+.pilgrimage-inner {
+  padding-top: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.pilgrimage-section-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #1B365D;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+.pilgrimage-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.pilgrimage-history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: #273244;
+}
+.pilgrimage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #B8924A;
+  flex-shrink: 0;
+  margin-top: 0.55rem;
+}
+.pilgrimage-quote-box {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(184, 146, 74, 0.38);
+  border-left: 4px solid #B8924A;
+  border-radius: 0.875rem;
+  padding: 0.9rem 1rem;
+}
+.pilgrimage-quote-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 11px;
+  font-weight: 800;
+  color: #8A651D;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.45rem;
+}
+.pilgrimage-quote-text {
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.74;
+  color: #1B365D;
+}
+.pilgrimage-quote-text + .pilgrimage-quote-text {
+  margin-top: 0.5rem;
+}
+.pilgrimage-quote-source {
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #7A5B1F;
+  margin-top: 0.55rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(184, 146, 74, 0.32);
+}
+.pilgrimage-meditation-box {
+  background: rgba(27, 54, 93, 0.06);
+  border: 1px solid rgba(27, 54, 93, 0.16);
+  border-radius: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.86rem;
+  line-height: 1.68;
+  color: #24334A;
+}
+.pilgrimage-photo-wrap {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0;
+  border-radius: 0.75rem;
+  transition: opacity 0.25s ease;
+}
+.pilgrimage-photo-wrap.is-loaded {
+  height: auto;
+  opacity: 1;
+  border: 1px solid rgba(184, 146, 74, 0.42);
+  background: #132744;
+  cursor: zoom-in;
+  position: relative;
+}
+.pilgrimage-photo-img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  display: block;
+}
+.pilgrimage-footer-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.75rem;
+  background: rgba(27, 54, 93, 0.09);
+  border: 1px solid rgba(27, 54, 93, 0.2);
+  color: #1B365D;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.pilgrimage-footer-btn:hover { background: rgba(27, 54, 93, 0.15); }
+.pilgrimage-footer-btn:active { transform: scale(0.99); }
+
+/* Upgraded Guide Tab: Storytelling Pilgrimage Page */
+.pilgrimage-page-wrap {
+  max-width: 54rem;
+  margin: 0 auto;
+}
+.pilgrimage-hero-banner {
+  background:
+    radial-gradient(circle at 92% 12%, rgba(212, 175, 106, 0.24) 0%, transparent 52%),
+    linear-gradient(135deg, #1B365D 0%, #132744 62%, #1E3E6E 100%);
+  border: 1.5px solid #C9A85C;
+  border-radius: 1.25rem;
+  padding: 1.2rem;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(27, 54, 93, 0.18);
+}
+@media (min-width: 480px) {
+  .pilgrimage-hero-banner { padding: 1.65rem; }
+}
+.pilgrimage-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 9999px;
+  background: rgba(201, 168, 92, 0.22);
+  border: 1px solid rgba(232, 206, 140, 0.45);
+  color: #F7E8C3;
+  font-size: 11px;
+  font-weight: 800;
+}
+.pilgrimage-font-helper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 32px;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background-color 0.15s ease;
+}
+.pilgrimage-font-helper:hover { background: rgba(255, 255, 255, 0.24); }
+
+.pilgrimage-stepper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (min-width: 640px) {
+  .pilgrimage-stepper-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+}
+.pilgrimage-step-pill {
+  min-height: 54px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.875rem;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(232, 206, 140, 0.32);
+  color: #FFFFFF;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.pilgrimage-step-pill:hover {
+  background: rgba(201, 168, 92, 0.24);
+  border-color: rgba(247, 232, 195, 0.65);
+}
+.pilgrimage-step-no {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #F3DC9F;
+  letter-spacing: 0.03em;
+}
+.pilgrimage-step-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.pilgrimage-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0 0.15rem;
+}
+.pilgrimage-step-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 11px;
+  font-weight: 800;
+  color: #8A651D;
+  letter-spacing: 0.04em;
+}
+.pilgrimage-chapter-card {
+  scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 1rem);
+  background: linear-gradient(180deg, #FDFBF5 0%, #F8F3E8 100%);
+  border: 1.5px solid #DEC796;
+  border-radius: 1.125rem;
+  padding: 1.05rem;
+  box-shadow: 0 3px 14px rgba(27, 54, 93, 0.06);
+}
+@media (min-width: 480px) {
+  .pilgrimage-chapter-card { padding: 1.35rem 1.45rem; }
+}
+.pilgrimage-chapter-num {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  background: #1B365D;
+  color: #F7E8C3;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(27, 54, 93, 0.18);
+}
+.pilgrimage-takeaway {
+  background: rgba(27, 54, 93, 0.065);
+  border: 1px solid rgba(27, 54, 93, 0.14);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #1B365D;
+}
+.pilgrimage-takeaway-label {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.375rem;
+  background: #1B365D;
+  color: #FFFFFF;
+  margin-right: 0.45rem;
+  vertical-align: 1px;
+}
+.pilgrimage-prose {
+  font-size: 0.92rem;
+  line-height: 1.76;
+  color: #2B3648;
+}
+.pilgrimage-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.2rem 0;
+  color: #B8924A;
+}
+.pilgrimage-connector-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 9999px;
+  background: rgba(184, 146, 74, 0.13);
+  border: 1px solid rgba(184, 146, 74, 0.3);
+  font-size: 11px;
+  font-weight: 800;
+  color: #8A651D;
+}
+.pilgrimage-day-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 42px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 0.75rem;
+  background: #1B365D;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.pilgrimage-day-jump:hover { background: #132744; }
+.pilgrimage-day-jump:active { transform: scale(0.99); }
+
+.pilgrimage-glossary-item {
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-border));
+  border-left: 3.5px solid #1B365D;
+  border-radius: 0.875rem;
+  padding: 0.9rem 1rem;
+}
+.pilgrimage-closing-cta {
+  background: linear-gradient(135deg, #1B365D 0%, #162E52 100%);
+  border: 1.5px solid #C9A85C;
+  border-radius: 1.125rem;
+  padding: 1.15rem;
+  color: #FFFFFF;
+}
+@media (min-width: 480px) {
+  .pilgrimage-closing-cta { padding: 1.4rem 1.5rem; }
+}
+
+/* Dark Mode Overrides for Pilgrimage Section */
+html[data-theme="dark"] .pilgrimage-card,
+html[data-theme="dark"] .pilgrimage-chapter-card {
+  background: linear-gradient(180deg, #132038 0%, #0F1A2E 100%);
+  border-color: rgba(212, 175, 106, 0.4);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .pilgrimage-card { border-top-color: #D4AF6A; }
+html[data-theme="dark"] .pilgrimage-card-btn:hover { background: rgba(212, 175, 106, 0.06); }
+html[data-theme="dark"] .pilgrimage-eyebrow {
+  background: rgba(212, 175, 106, 0.2);
+  border: 1px solid rgba(212, 175, 106, 0.42);
+  color: #F3DC9F;
+}
+html[data-theme="dark"] .pilgrimage-region-tag {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(212, 175, 106, 0.3);
+  color: #E5C98B;
+}
+html[data-theme="dark"] .pilgrimage-toggle-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(212, 175, 106, 0.3);
+  color: #E5C98B;
+}
+html[data-theme="dark"] .pilgrimage-card-body { border-top-color: rgba(212, 175, 106, 0.22); }
+html[data-theme="dark"] .pilgrimage-section-label,
+html[data-theme="dark"] .pilgrimage-step-kicker,
+html[data-theme="dark"] .pilgrimage-quote-badge { color: #E5C98B; }
+html[data-theme="dark"] .pilgrimage-history-item,
+html[data-theme="dark"] .pilgrimage-prose { color: #DCE4F0; }
+html[data-theme="dark"] .pilgrimage-dot { background: #D4AF6A; }
+html[data-theme="dark"] .pilgrimage-quote-box {
+  background: rgba(212, 175, 106, 0.09);
+  border-color: rgba(212, 175, 106, 0.3);
+  border-left-color: #D4AF6A;
+}
+html[data-theme="dark"] .pilgrimage-quote-text { color: #F8FAFC; }
+html[data-theme="dark"] .pilgrimage-quote-source {
+  color: #E5C98B;
+  border-top-color: rgba(212, 175, 106, 0.25);
+}
+html[data-theme="dark"] .pilgrimage-meditation-box,
+html[data-theme="dark"] .pilgrimage-takeaway {
+  background: rgba(38, 78, 134, 0.3);
+  border-color: rgba(125, 180, 255, 0.28);
+  color: #F1F5F9;
+}
+html[data-theme="dark"] .pilgrimage-takeaway-label {
+  background: #D4AF6A;
+  color: #0B1220;
+}
+html[data-theme="dark"] .pilgrimage-chapter-num {
+  background: #D4AF6A;
+  color: #0B1220;
+}
+html[data-theme="dark"] .pilgrimage-connector-pill {
+  background: rgba(212, 175, 106, 0.14);
+  border-color: rgba(212, 175, 106, 0.32);
+  color: #E5C98B;
+}
+html[data-theme="dark"] .pilgrimage-footer-btn {
+  background: rgba(212, 175, 106, 0.14);
+  border-color: rgba(212, 175, 106, 0.32);
+  color: #F3DC9F;
+}
+html[data-theme="dark"] .pilgrimage-footer-btn:hover { background: rgba(212, 175, 106, 0.22); }
+html[data-theme="dark"] .pilgrimage-day-jump {
+  background: rgba(212, 175, 106, 0.22);
+  border: 1px solid rgba(212, 175, 106, 0.44);
+  color: #F7E8C3;
+}
+html[data-theme="dark"] .pilgrimage-day-jump:hover { background: rgba(212, 175, 106, 0.32); }
+html[data-theme="dark"] .pilgrimage-glossary-item {
+  border-left-color: #D4AF6A;
+}
+
+/* Speech E-Book Reader Modal (Mobile Bottom Sheet -> Centered Reader Dialog) */
+.speech-sheet-wrap {
+  width: 100%;
+  max-height: 93dvh;
+  background: #FCF9F2;
+  border: 1.5px solid #D5BC84;
+  border-bottom: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.34);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .speech-sheet-wrap {
+    max-width: 44rem;
+    max-height: 90dvh;
+    border: 1.5px solid #D5BC84;
+    border-radius: 1.25rem;
+  }
+}
+.speech-reader-header {
+  background: linear-gradient(135deg, #1B365D 0%, #132744 100%);
+  color: #FFFFFF;
+  padding: 0.9rem 1rem 1rem 1rem;
+  border-bottom: 1.5px solid #C9A85C;
+  flex-shrink: 0;
+}
+@media (min-width: 480px) {
+  .speech-reader-header { padding: 1.1rem 1.35rem 1.15rem 1.35rem; }
+}
+.speech-meta-card {
+  background: #FFFFFF;
+  border: 1px solid #E5D6B5;
+  border-radius: 0.875rem;
+  padding: 0.85rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: #334155;
+}
+.speech-summary-card {
+  background: rgba(27, 54, 93, 0.055);
+  border: 1px solid rgba(27, 54, 93, 0.16);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.speech-summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #1E293B;
+}
+.speech-summary-num {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 9999px;
+  background: #1B365D;
+  color: #F7E8C3;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.18rem;
+}
+.speech-paper {
+  background: #FFFFFF;
+  border: 1px solid #E4D4B0;
+  border-radius: 1rem;
+  padding: 1.15rem 1.05rem;
+  box-shadow: 0 2px 10px rgba(27, 54, 93, 0.04);
+}
+@media (min-width: 480px) {
+  .speech-paper { padding: 1.5rem 1.6rem; }
+}
+.speech-para {
+  font-size: 0.98rem;
+  line-height: 1.88;
+  color: #1E293B;
+  letter-spacing: -0.015em;
+}
+.speech-para + .speech-para {
+  margin-top: 1.05rem;
+}
+.speech-song-box {
+  margin-top: 1.35rem;
+  background: linear-gradient(180deg, #FDF8EB 0%, #F7EFE0 100%);
+  border: 1px solid #D9C088;
+  border-left: 4px solid #C9A85C;
+  border-radius: 0.875rem;
+  padding: 1rem 1.15rem;
+  text-align: center;
+}
+.speech-song-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #8A651D;
+  margin-bottom: 0.55rem;
+}
+.speech-song-line {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.85;
+  color: #1B365D;
+}
+.speech-trigger-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.8rem;
+  background: #1B365D;
+  border: 1px solid #1B365D;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+.speech-trigger-btn:hover { background: #132744; }
+.speech-trigger-btn:active { transform: scale(0.99); }
+.speech-trigger-sub {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #F3DC9F;
+  margin-top: 1px;
+}
+.speech-reader-footer {
+  background: #FFFFFF;
+  border-top: 1px solid #E5D6B5;
+  padding: 0.75rem 1rem calc(0.75rem + var(--safe-bottom)) 1rem;
+  flex-shrink: 0;
+}
+@media (min-width: 480px) {
+  .speech-reader-footer { padding: 0.85rem 1.35rem calc(0.85rem + var(--safe-bottom)) 1.35rem; }
+}
+html[data-theme="dark"] .speech-sheet-wrap {
+  background: #0E1728;
+  border-color: rgba(212, 175, 106, 0.45);
+}
+html[data-theme="dark"] .speech-meta-card,
+html[data-theme="dark"] .speech-paper {
+  background: #132038;
+  border-color: rgba(212, 175, 106, 0.3);
+  color: #DCE4F0;
+}
+html[data-theme="dark"] .speech-summary-card {
+  background: rgba(38, 78, 134, 0.28);
+  border-color: rgba(125, 180, 255, 0.25);
+}
+html[data-theme="dark"] .speech-summary-item,
+html[data-theme="dark"] .speech-para {
+  color: #F1F5F9;
+}
+html[data-theme="dark"] .speech-summary-num {
+  background: #D4AF6A;
+  color: #0B1220;
+}
+html[data-theme="dark"] .speech-song-box {
+  background: rgba(212, 175, 106, 0.1);
+  border-color: rgba(212, 175, 106, 0.35);
+  border-left-color: #D4AF6A;
+}
+html[data-theme="dark"] .speech-song-title { color: #E5C98B; }
+html[data-theme="dark"] .speech-song-line { color: #F8FAFC; }
+html[data-theme="dark"] .speech-trigger-btn {
+  background: rgba(212, 175, 106, 0.2);
+  border-color: rgba(212, 175, 106, 0.45);
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .speech-trigger-btn:hover { background: rgba(212, 175, 106, 0.3); }
+html[data-theme="dark"] .speech-reader-footer {
+  background: #132038;
+  border-top-color: rgba(212, 175, 106, 0.28);
+}
+
+/* =========================================================================
+   DEDICATED A4 PRINT / PDF VIEW (@media print)
+   ========================================================================= */
+#print-summary-sheet { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    font-size: 10.5pt !important;
+  }
+  header, aside, nav, main, #back-to-top-btn, #toast,
+  #kakao-banner, #offline-banner, [role="dialog"] {
+    display: none !important;
+  }
+  #print-summary-sheet {
+    display: block !important;
+    color: #111827 !important;
+  }
+  #print-summary-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    margin-bottom: 14px;
+    font-size: 9pt;
+  }
+  #print-summary-sheet th, #print-summary-sheet td {
+    border: 1px solid #CBD5E1;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  #print-summary-sheet th { background: #F1F5F9 !important; font-weight: 700; }
+  .print-break-before { page-break-before: always; }
+}
