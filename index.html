@@ -897,6 +897,191 @@
       border-left-color: #D4AF6A;
     }
 
+    /* Speech E-Book Reader Modal (Mobile Bottom Sheet -> Centered Reader Dialog) */
+    .speech-sheet-wrap {
+      width: 100%;
+      max-height: 93dvh;
+      background: #FCF9F2;
+      border: 1.5px solid #D5BC84;
+      border-bottom: 0;
+      border-radius: 1.5rem 1.5rem 0 0;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.34);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .speech-sheet-wrap {
+        max-width: 44rem;
+        max-height: 90dvh;
+        border: 1.5px solid #D5BC84;
+        border-radius: 1.25rem;
+      }
+    }
+    .speech-reader-header {
+      background: linear-gradient(135deg, #1B365D 0%, #132744 100%);
+      color: #FFFFFF;
+      padding: 0.9rem 1rem 1rem 1rem;
+      border-bottom: 1.5px solid #C9A85C;
+      flex-shrink: 0;
+    }
+    @media (min-width: 480px) {
+      .speech-reader-header { padding: 1.1rem 1.35rem 1.15rem 1.35rem; }
+    }
+    .speech-meta-card {
+      background: #FFFFFF;
+      border: 1px solid #E5D6B5;
+      border-radius: 0.875rem;
+      padding: 0.85rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      color: #334155;
+    }
+    .speech-summary-card {
+      background: rgba(27, 54, 93, 0.055);
+      border: 1px solid rgba(27, 54, 93, 0.16);
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+    .speech-summary-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #1E293B;
+    }
+    .speech-summary-num {
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 9999px;
+      background: #1B365D;
+      color: #F7E8C3;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.18rem;
+    }
+    .speech-paper {
+      background: #FFFFFF;
+      border: 1px solid #E4D4B0;
+      border-radius: 1rem;
+      padding: 1.15rem 1.05rem;
+      box-shadow: 0 2px 10px rgba(27, 54, 93, 0.04);
+    }
+    @media (min-width: 480px) {
+      .speech-paper { padding: 1.5rem 1.6rem; }
+    }
+    .speech-para {
+      font-size: 0.98rem;
+      line-height: 1.88;
+      color: #1E293B;
+      letter-spacing: -0.015em;
+    }
+    .speech-para + .speech-para {
+      margin-top: 1.05rem;
+    }
+    .speech-song-box {
+      margin-top: 1.35rem;
+      background: linear-gradient(180deg, #FDF8EB 0%, #F7EFE0 100%);
+      border: 1px solid #D9C088;
+      border-left: 4px solid #C9A85C;
+      border-radius: 0.875rem;
+      padding: 1rem 1.15rem;
+      text-align: center;
+    }
+    .speech-song-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #8A651D;
+      margin-bottom: 0.55rem;
+    }
+    .speech-song-line {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.85;
+      color: #1B365D;
+    }
+    .speech-trigger-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.6rem 0.85rem;
+      border-radius: 0.8rem;
+      background: #1B365D;
+      border: 1px solid #1B365D;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      text-align: left;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .speech-trigger-btn:hover { background: #132744; }
+    .speech-trigger-btn:active { transform: scale(0.99); }
+    .speech-trigger-sub {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #F3DC9F;
+      margin-top: 1px;
+    }
+    .speech-reader-footer {
+      background: #FFFFFF;
+      border-top: 1px solid #E5D6B5;
+      padding: 0.75rem 1rem calc(0.75rem + var(--safe-bottom)) 1rem;
+      flex-shrink: 0;
+    }
+    @media (min-width: 480px) {
+      .speech-reader-footer { padding: 0.85rem 1.35rem calc(0.85rem + var(--safe-bottom)) 1.35rem; }
+    }
+    html[data-theme="dark"] .speech-sheet-wrap {
+      background: #0E1728;
+      border-color: rgba(212, 175, 106, 0.45);
+    }
+    html[data-theme="dark"] .speech-meta-card,
+    html[data-theme="dark"] .speech-paper {
+      background: #132038;
+      border-color: rgba(212, 175, 106, 0.3);
+      color: #DCE4F0;
+    }
+    html[data-theme="dark"] .speech-summary-card {
+      background: rgba(38, 78, 134, 0.28);
+      border-color: rgba(125, 180, 255, 0.25);
+    }
+    html[data-theme="dark"] .speech-summary-item,
+    html[data-theme="dark"] .speech-para {
+      color: #F1F5F9;
+    }
+    html[data-theme="dark"] .speech-summary-num {
+      background: #D4AF6A;
+      color: #0B1220;
+    }
+    html[data-theme="dark"] .speech-song-box {
+      background: rgba(212, 175, 106, 0.1);
+      border-color: rgba(212, 175, 106, 0.35);
+      border-left-color: #D4AF6A;
+    }
+    html[data-theme="dark"] .speech-song-title { color: #E5C98B; }
+    html[data-theme="dark"] .speech-song-line { color: #F8FAFC; }
+    html[data-theme="dark"] .speech-trigger-btn {
+      background: rgba(212, 175, 106, 0.2);
+      border-color: rgba(212, 175, 106, 0.45);
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .speech-trigger-btn:hover { background: rgba(212, 175, 106, 0.3); }
+    html[data-theme="dark"] .speech-reader-footer {
+      background: #132038;
+      border-top-color: rgba(212, 175, 106, 0.28);
+    }
+
     /* =========================================================================
        DEDICATED A4 PRINT / PDF VIEW (@media print)
        ========================================================================= */
@@ -1145,6 +1330,32 @@
       </div>
       <div id="attr-modal-body" class="sheet-scroll overflow-y-auto p-4 xs:p-5 space-y-4 flex-1"></div>
       <div id="attr-modal-footer" class="px-4 xs:px-5 py-3 border-t border-border bg-surface shrink-0" style="padding-bottom: calc(0.75rem + var(--safe-bottom));"></div>
+    </div>
+  </div>
+
+  <!-- Speech E-Book Reader Modal (Full Transcripts for Vienna 2015 & 2018 — 100% Offline) -->
+  <div id="speech-modal" class="fixed inset-0 z-50 hidden items-end fold:items-center justify-center bg-black/60 fold:p-5 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-label="참부모님 말씀 전문 읽기">
+    <div id="speech-sheet" class="speech-sheet-wrap">
+      <div id="speech-drag-handle" class="fold:hidden pt-2.5 pb-1 flex justify-center cursor-grab active:cursor-grabbing shrink-0 bg-[#1B365D]">
+        <div class="w-10 h-1.5 rounded-full bg-white/25"></div>
+      </div>
+      <div class="speech-reader-header flex items-start justify-between gap-2.5">
+        <div class="min-w-0 flex-1 space-y-1">
+          <div id="speech-modal-badge" class="pilgrimage-hero-pill"></div>
+          <h3 id="speech-modal-title" class="text-base xs:text-lg sm:text-xl font-extrabold text-white leading-snug"></h3>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="cycleFontSize()" class="pilgrimage-font-helper" aria-label="말씀 글자 크기 변경">
+            <span id="speech-font-label">가 보통</span>
+          </button>
+          <button type="button" onclick="closeOverlay('speech')"
+            class="min-h-[36px] px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold flex items-center gap-1">
+            <span>닫기</span>
+          </button>
+        </div>
+      </div>
+      <div id="speech-modal-body" class="sheet-scroll overflow-y-auto p-4 xs:p-5 space-y-4 flex-1"></div>
+      <div id="speech-modal-footer" class="speech-reader-footer"></div>
     </div>
   </div>
 
@@ -1617,6 +1828,7 @@
           source: '2015년 5월 · 오스트리아 빈'
         },
         relatedDays: [3, 4],
+        speechId: 'vienna_2015',
         jumpLabel: 'Day 3~4 오스트리아 빈 일정 보기',
         nextFlowLabel: '그 평화의 염원은 2018년 빈으로'
       },
@@ -1635,6 +1847,7 @@
           source: '2018년 4월 29일 · 오스트리아 빈 유럽평화전진대회'
         },
         relatedDays: [3, 4],
+        speechId: 'vienna_2018',
         jumpLabel: 'Day 4 비엔나 일정 보기',
         nextFlowLabel: ''
       }
@@ -1680,6 +1893,7 @@
           }
         ],
         meditation: '',
+        speechIds: ['vienna_2015', 'vienna_2018'],
         photo_placeholder: 'assets/pilgrimage/vienna_2018.jpg'
       },
       eastern_europe_mission: {
@@ -1738,6 +1952,107 @@
         desc: '2015년 5월 한학자 총재께서 오스트리아 빈 유엔 제3사무국을 방문해 한반도와 동북아 평화를 위해 제안하신 비전입니다.'
       }
     ];
+
+    // =========================================================================
+    // 5.6 VIENNA FULL SPEECH ARCHIVE (2015 & 2018 — 100% OFFLINE E-BOOK READER)
+    // =========================================================================
+    const PILGRIMAGE_SPEECHES = {
+      vienna_2015: {
+        id: 'vienna_2015',
+        order: 1,
+        shortBtnTitle: '2015.05.10 유럽 선교 50주년 축하 말씀',
+        shortBtnSub: '오스트리아 비엔나 · 핵심 요약 + 말씀 전문 읽기',
+        badge: '2015.05.10 · 오스트리아 비엔나',
+        title: '2015년 유럽 선교 50주년 축하 말씀',
+        event: '유럽 선교 50주년 축하 말씀',
+        date: '양력 2015년 5월 10일',
+        location: '오스트리아 비엔나',
+        speaker: '참어머님',
+        readTime: '약 3분',
+        keywords: ['돌감람나무', '참감람나무', '15년의 뿌리', '혈통전환', '축복', '기독교 문화권 접목', '2020', '종족메시아'],
+        takeaways: [
+          { label: '방문 심정', text: '50년 전 시집보낸 딸네 집, 출가시킨 아들네 집을 찾아오는 설레는 부모의 심정으로 비엔나를 방문함.' },
+          { label: '돌감람나무 비유', text: '척박한 땅에서 올리브 나무가 15년간 깊이 뿌리를 내려 수천 년을 살듯, 타락한 인류(돌감람나무)는 참주인(참부모님)을 만나 혈통 전환과 축복을 통해 참감람나무가 되어야 함.' },
+          { label: '유럽 선교 50주년 사명', text: '50년간 내린 유럽 선교의 뿌리는 하늘의 소원이 이루어질 때까지 건재할 것이며, 2천 년 기독교 문화권을 깨우고 새로운 문화 혁명을 일으켜야 함.' },
+          { label: '미래 비전', text: '재림 메시아를 기다려 온 유럽 기독교 문화권에 참부모의 사랑을 접목하고, 종족 메시아 책임을 완성해 미래의 희망과 등불이 되는 참조상의 자리에 서기를 당부함.' }
+        ],
+        keyQuotes: [
+          '나는 이곳에 오면서 설레는 마음으로 50년 전에 시집보낸 딸네 집, 출가시킨 아들네 집을 찾아오는 심정으로 왔다.',
+          '와일드 올리브 트리가 몇천 년을 살듯이 여러분이 내린 뿌리는 하늘의 소원이요 인류의 소망이 이루어지는 날까지 건재할 것이다.',
+          '끝날에 재림 메시아를 만나고 싶은 그런 간절한 마음으로 2천 년을 버티어 온 이 기독교 문화권에 접목해 주어야겠다는 마음으로 왔다. 참부모의 사랑을 안겨 주어야겠다는 마음으로 왔다.'
+        ],
+        paragraphs: [
+          '나는 이곳에 오면서 설레는 마음으로 50년 전에 시집보낸 딸네 집, 출가시킨 아들네 집을 찾아오는 심정으로 왔다.',
+          '하늘의 섭리 역사는 슬픔의, 고난의 역사였다. 태초에 하나님께서 크신 꿈을 이루시기 위해서 창조를 시작했으며 인간 시조를 창조하셨다. 그리고 책임을 주셨다. 그런데 궤도 탈선을 하고 말았다.',
+          '하나님의 그 크신 꿈이 이루어지지 못했다. 그러나 전지전능하신 하나님께서는 처음과 끝이 같다. 실패로 남길 수 없다. 그리하여 하늘은 성경에서 말하는 6천 년이라는 기나긴 시간을 통해서 인간을 계몽해 나왔다. 얼마나 기막히고 슬픈 노정이었겠는가?',
+          '타락한 세계에 한 민족을 찾아 세우기까지 4천 년이 걸렸다. 왜 이렇게 힘들 수밖에 없었는가? 잘못된 탕감이 있는 것을 몰랐다. 그리하여 약속하신 대로 이스라엘 민족을 통해서 예수 그리스도를 보냈다. 많은 종교인들이 있었지만 예수만이 하나님을 아버지라고 했다. 하나님과 인간의 관계를 독생자라고 말했다. 그분만이 타락한 세계와 관계없는 독생자라고 말했다.',
+          '타락한 세계의 인류 앞에 얼마나 기적과 같은 섭리가 펼쳐질 수 있었는데 어떻게 되었는가? 십자가에 돌아가시게 되었다. 그 이후 기독교 역사는 2천 년이 걸렸다. 많은 기독교인들이 있지만 하늘의 섭리를 몰랐다. 예수 십자가 이후에 마가 다락방 성령 강림으로 시작된 기독교 역사는 2천 년이 흘러나왔다.',
+          '나는 유럽 올 때마다 참으로 마음이 무겁다. 이 유럽 대륙을 중심으로 기독교의 문화, 기독교의 꽃은 피워졌다. 많은 어려운 사연들이 있었지만 이 유럽 대륙을 통해서 기독교의 판도가 넓혀져 갔다. 그러나 어떤가? 성경의 예를 들어 보겠다.',
+          '타락한 세계의 인류들을 와일드 올리브 트리로 표현했다. 이 돌감람나무는 때가 되어 참 감람나무가 되기를 원한다고 했다. 재미있는 것은 이 감람나무가 제대로의 구실을 하기 위해서는 15년 기간이라는 기나긴 기간을 통해서 뿌리를 내려야만 살 수 있다.',
+          '예수 그리스도 이후에 이스라엘이나 중동에 가면 2천 년 이상의 올리브 트리가 많이 있다. 중동은 사막지대이며 척박한 땅이다. 거기의 기후 변화에 견디고 뿌리를 내리려면 15년이 걸린다고 한다. 생각해 보라. 섭리 역사는 정지하지 않았다. 때를 기다리지도 않는다. 앞서간다. 그렇기 때문에 6천 년이라는 기나긴 세월이 걸렸다.',
+          '구약 신약시대를 넘어 우리는 오늘 무슨 시대에 살고 있는가? 말씀을 이루어서 참부모님과 더불어 모심의 생활을 하는 성약시대를 살고 있다. 성약시대도 천일국으로 발전해 가고 있다.',
+          '우리는 진실을 밝혀야 한다. 이 타락한 세계의 돌감람나무가 참감람나무로 되기 위해서는 주인을 만나야 한다. 참주인을 만나야 한다. 그분이 바로 우리의 참부모님이시다.',
+          '참부모님으로 여러분들이 혈통 전환을 해야 한다. 중생 부활해야 된다. 축복을 받아야 된다는 말이다. 그래서 축복가정이 참가정을 이루어야 된다는 말이다.',
+          '아무것도 가진 것이 없는 기독교 문화는 2천 년을 이끌어 나왔다. 예수님의 한마디 다시 오마. 재림 메시아. 재림 메시아로 와서 무엇을 한다고 했는가? 어린양 잔치를 한다고 했다. 그 말이 무엇인가? 타락한 인류를 구하기 위해서 참부모로 오시겠다는 말씀이다. 그런데 지금의 기독교 문화는 아직도 신약시대이다. 우리는 한참을 앞서 갔다.',
+          '이제 유럽 선교도 50년을 넘게 된다. 인생에 있어서 반을 넘겼다. 그러면 이제 어떻게 해야 되겠는가? 여러분들을 무슨 힘으로든지 없앨 수는 없다. 와일드 올리브 트리가 몇천 년을 살듯이 여러분이 내린 뿌리는 하늘의 소원이요 인류의 소망이 이루어지는 날까지 건재할 것이다.',
+          '축복가정 여러분, 오늘 우린 이 자리에 왜 모였습니까? 어제와 같은 그런 생활은 벗어나야 한다. 진실을 밝혀야 된다. 이 땅에, 기독교 문화권에 오셔야 할 재림 메시아, 참부모가 현현해서 50년 동안 놀라운 업적을 닦아 놓으셨는데 이것을 모르는 이 대륙의 기독교인들을 깨워 주어야 한다. 알겠는가?',
+          '이제부터 이 대륙은 오늘을 기점으로 해서 새로운 문화 혁명이 일어났다. 하늘 부모님을 모시고 참부모님을 모신 하나의 세계, 우리는 그 한날을 앞당기는, 책임을 다 하는 자랑스러운 통일가의 축복가정들이 되기를 소원한다.',
+          '유럽 중심으로 일어났던 기독교 문화는 2천 년이 걸려서 세계적인 판도를 세웠다. 그러면 우리 통일가의 문명은 50년 내에, 다시 후천개벽 시대의 50년을 바라보면서 어떻게 해야 되겠는가? 자신 있는가?',
+          '여러분이 생이 다 하는 날까지 뿌리를 깊게 더 크게 넓게 내려야 함을 명심하시길 바란다. 이제 얼마 남지 않은 2020 천지선학원 건립을 위해서 내가 그동안 그래도 한가닥 끝날에 재림 메시아를 만나고 싶은 그런 간절한 마음으로 2천 년을 버티어 온 이 기독교 문화권에 접목해 주어야겠다는 마음으로 왔다.',
+          '참부모의 사랑을 안겨 주어야겠다는 마음으로 왔다. 이 과거에만 연연하고 있는 이 무지한 백성들에게 미래의 희망의 열매가 될 수 있는, 등불이 될 수 있는 통일가의 축복가정임을 밝혀야 한다.',
+          '그래서 여러분 각자 종족 메시아의 책임을 완성하여 빠른 시일 내에 종족 국가 세계적으로 환경을 넓히는, 여러분들이 최선을 다하는 그런 삶을 사는 모습으로서 역사에 길이 남는 축복가정, 자랑스러운 참조상의 자리에 모두 설 수 있는 전 세계의 축복가정들이 되기를 염원하면서 말씀을 마친다.'
+        ],
+        song: null
+      },
+      vienna_2018: {
+        id: 'vienna_2018',
+        order: 2,
+        shortBtnTitle: '2018.04.30 비엔나 승리 축승회 말씀',
+        shortBtnSub: '오스트리아 비엔나 센터 · 핵심 요약 + 말씀 전문 읽기',
+        badge: '2018.04.30 · 오스트리아 비엔나 센터',
+        title: '2018년 비엔나 승리 축승회 참부모님 말씀',
+        event: 'Peace Starts with Me Vienna 2018 유럽권역 희망 전진대회 및 효정문화 축제 승리 축승회',
+        date: '천일국 6년 천력 3월 15일 (양력 2018년 4월 30일) 오전 9시',
+        location: '오스트리아 비엔나 센터',
+        speaker: '참부모님',
+        readTime: '약 2분',
+        keywords: ['참부모 100% 신뢰', '할 수 있다', '3대', '종족메시아', '지상천국', '사랑과 용기', '사랑해 당신을', '축승회'],
+        takeaways: [
+          { label: '유럽 기독교의 섭리적 배경', text: '유럽은 죽음을 각오하고 재림 메시아를 기다리며 기독교를 탄생시켰으나, 하나님과 예수 그리스도의 본질을 온전히 알지 못함.' },
+          { label: '새 시대와 결심', text: '구약·신약·성약시대를 넘어 참부모에 의해 역사의 진실이 밝혀졌으므로, 기존의 방식을 버리고 “할 수 있다, 하겠다”는 결심으로 참부모의 말씀을 100% 신뢰해야 함.' },
+          { label: '종족 메시아와 3대 책임', text: '축복가정은 자신만의 축복에 머물지 않고 조상과 후손(3대)의 미래를 여는 종족·국가·세계 메시아의 책임을 다해야 함.' },
+          { label: '궁극적 비전과 사랑', text: '하늘부모님 아래 인류 한 가족·지상천국 실현을 향해 나아가며, 육신은 떨어져 있어도 영적으로는 항상 함께한다는 위대한 사랑과 용기를 전함.' }
+        ],
+        keyQuotes: [
+          '하늘부모님의 꿈, 참부모님의 소원, 인류의 소원은 하늘부모님 아래 인류 한 가족, 평화의 세계, 지상천국이야. 그 지상천국은 참부모가 지상에 계실 때에 빛이 나는 거야.',
+          '나는, 우리는 할 수 있다! 기필코 하겠다. 기필코 승리하겠다. 참부모님, 하늘부모님 앞에 승리와 영광을 돌려드리는 효자효녀, 충신이 되겠습니다.',
+          '항상 여러분들하고만 있을 수는 없어. 그러나 영적으로는 항상 여러분들과 함께 한다!'
+        ],
+        paragraphs: [
+          '어제 말씀에도 중심인물이나 그 민족을 택할 때에 책임을 못하게 되면 다시 들어서 쓰시지 않으신다. 그러나 유럽 대륙은 하늘의 섭리에 있어서 죽음을 각오하고 ‘다시 오마’ 한 메시아를 기다리는 마음으로 이제나저제나 변치 않는 한마음 믿음으로 기독교를 탄생시켰어요. 그러나 그 와중에 하나님을 제대로 몰랐고, 예수 그리스도가 왜 와야 했는지도 몰랐고, 오셔서는 무슨 말을 하실까도 몰랐어.',
+          '이제 참부모에 의해서 모든 섭리사, 역사의 진실이 밝혀졌어. 그러면 여러분들은 참부모의 말을 100% 믿어야 돼. 구약시대도 과거야. 신약시대도 과거야. 흘러갔어. 성약시대도 과거가 됐어. 여러분들의 몸에 밴 기존의 방식 가지고는 안 돼. "할 수 있다", "하겠다." 하는 그 결심이 중요한 거야. 그런가, 안 그런가?',
+          '내가 여러분들 앞에 종족 메시아 책임하라고 그랬어. 축복가정들이 기필코 해야 되는 일이야. 여러분들은 여러분만의 축복으로 가서는 안 돼. 여러분들의 조상과 여러분의 자식, 후손, 미래를 열어 주는 여러분의 입장이야. 3대를 생각하고 살아야 돼.',
+          '하늘부모님의 꿈, 참부모님의 소원, 인류의 소원은 하늘부모님 아래 인류 한 가족, 평화의 세계, 지상천국이야. 그 지상천국은 참부모가 지상에 계실 때에 빛이 나는 거야. 알겠습니까?',
+          '기독교가 2천 년 동안 나오면서 많은 잘못을 했어. 참부모는 용서하고 기존에 여러분들이 생각하던 것은 다 떨쳐버리고 어렵다고 생각하지만 나와 하나 되어서 종족 메시아, 국가 메시아, 세계 메시아의 책임을 다할 건가?',
+          '지금 내가 하는 말을 따라 해.\n“나는, 우리는 할 수 있다! 기필코 하겠다. 기필코 승리하겠다.”\n“참부모님, 하늘부모님 앞에 승리와 영광을 돌려드리는 효자효녀, 충신이 되겠습니다.”',
+          '그래서 오늘 내가 여러분들에게 사랑을 또 용기를, 지혜를 주고 싶어. 그런데 나는 몸이 하나인가, 둘인가? 항상 여러분들하고만 있을 수는 없어. 그러나 영적으로는 항상 여러분들과 함께 한다!',
+          '‘하나님은 사랑이시라’ 했는데 ‘어머님은 위대한 사랑이시다’ 그렇지요? 다 같이 일어나서 "사랑해 당신을" 부르자. 자, 따라 해.'
+        ],
+        song: {
+          title: '다 함께 부른 노래 · 「사랑해 당신을」',
+          lines: [
+            '사랑해 당신을 정말로 사랑해',
+            '당신이 내 곁을 떠나간 뒤~에',
+            '얼마나 눈물을 흘렸는지 모른다오.',
+            '에에에--',
+            '사랑해 아버님 정말로 사랑해~',
+            '사랑해 어머님 정말로 사랑해~',
+            '사랑해 참부모님 정말로 사랑해~'
+          ]
+        }
+      }
+    };
+    const PILGRIMAGE_SPEECH_LIST = Object.values(PILGRIMAGE_SPEECHES);
 
     // =========================================================================
     // 6. 10-DAY ITINERARY (WITH MEAL SUMMARY & ESTIMATED TRANSIT DURATION)
@@ -2249,6 +2564,8 @@
       if (label) label.textContent = size === 'xlarge' ? '가 최대' : size === 'large' ? '가 크게' : '가 보통';
       const pLabel = document.getElementById('pilgrimage-font-helper-label');
       if (pLabel) pLabel.textContent = size === 'xlarge' ? '가 글자 최대' : size === 'large' ? '가 글자 크게' : '가 글자 키우기';
+      const sLabel = document.getElementById('speech-font-label');
+      if (sLabel) sLabel.textContent = size === 'xlarge' ? '가 최대' : size === 'large' ? '가 크게' : '가 보통';
     }
 
     function cycleFontSize() {
@@ -2263,6 +2580,7 @@
       search: 'search-modal',
       taxi: 'taxi-modal',
       attraction: 'attraction-modal',
+      speech: 'speech-modal',
       lightbox: 'lightbox-modal',
       offline: 'offline-action-modal',
       reset: 'reset-modal'
@@ -2877,6 +3195,13 @@
       }
 
       const hits = [];
+      // Pilgrimage Full Speeches (Vienna 2015 & 2018)
+      PILGRIMAGE_SPEECH_LIST.forEach(sp => {
+        const hay = `말씀 전문 비엔나 빈 참부모님 참어머님 ${sp.title} ${sp.event} ${sp.date} ${(sp.keywords || []).join(' ')} ${(sp.takeaways || []).map(x => `${x.label} ${x.text}`).join(' ')} ${(sp.keyQuotes || []).join(' ')} ${(sp.paragraphs || []).join(' ')} ${sp.song ? sp.song.lines.join(' ') : ''}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({ type: '말씀 전문', badge: sp.badge, title: sp.title, sub: (sp.keyQuotes && sp.keyQuotes[0]) || sp.event, action: `closeOverlay('search'); openSpeechModal('${sp.id}')` });
+        }
+      });
       // Pilgrimage History & Words
       PILGRIMAGE_STORY_LIST.forEach(s => {
         const hay = `성지순례 역사 말씀 참부모님 ${s.dayLabel} ${s.region} ${s.title} ${(s.history || []).join(' ')} ${s.meditation || ''} ${(s.quotes || []).map(x => `${x.text} ${x.source}`).join(' ')}`.toLowerCase();
@@ -3028,6 +3353,109 @@
       document.getElementById('lightbox-img').src = getPrimaryPhotoUrl(attrId);
       document.getElementById('lightbox-caption').textContent = `${a.name} · ${a.city}`;
       openOverlay('lightbox');
+    }
+
+    function copySpeechQuotes(speechId) {
+      const sp = PILGRIMAGE_SPEECHES[speechId];
+      if (!sp) return;
+      const lines = [
+        `[${sp.title}] (${sp.date} · ${sp.location})`,
+        ...(sp.keyQuotes || []).map(q => `“${q}”`)
+      ].join('\n\n');
+      copyText(lines, '핵심 말씀');
+    }
+
+    function openSpeechModal(speechId) {
+      const sp = PILGRIMAGE_SPEECHES[speechId];
+      if (!sp) return;
+      const otherId = speechId === 'vienna_2015' ? 'vienna_2018' : 'vienna_2015';
+      const otherSp = PILGRIMAGE_SPEECHES[otherId];
+
+      const badgeEl = document.getElementById('speech-modal-badge');
+      const titleEl = document.getElementById('speech-modal-title');
+      const fontEl = document.getElementById('speech-font-label');
+      const bodyEl = document.getElementById('speech-modal-body');
+      const footerEl = document.getElementById('speech-modal-footer');
+      if (!bodyEl || !footerEl) return;
+
+      if (badgeEl) badgeEl.innerHTML = `${ICONS.bookOpen}<span>${escapeHtml(sp.badge)}</span>`;
+      if (titleEl) titleEl.textContent = sp.title;
+      if (fontEl) fontEl.textContent = state.fontSize === 'xlarge' ? '가 최대' : state.fontSize === 'large' ? '가 크게' : '가 보통';
+
+      const takeawaysHtml = (sp.takeaways || []).map((t, i) => `
+        <div class="speech-summary-item">
+          <span class="speech-summary-num">${i + 1}</span>
+          <div><strong class="text-ink">${escapeHtml(t.label)}:</strong> <span class="text-sub">${escapeHtml(t.text)}</span></div>
+        </div>
+      `).join('');
+
+      const keyQuotesHtml = (sp.keyQuotes || []).map(q => `
+        <blockquote class="pilgrimage-quote-box">
+          <p class="pilgrimage-quote-text">“${escapeHtml(q)}”</p>
+        </blockquote>
+      `).join('');
+
+      const paragraphsHtml = (sp.paragraphs || []).map(p =>
+        `<p class="speech-para">${escapeHtml(p).replace(/\n/g, '<br/>')}</p>`
+      ).join('');
+
+      const songHtml = sp.song ? `
+        <div class="speech-song-box">
+          <div class="speech-song-title">${escapeHtml(sp.song.title)}</div>
+          ${sp.song.lines.map(l => `<div class="speech-song-line">${escapeHtml(l)}</div>`).join('')}
+        </div>
+      ` : '';
+
+      bodyEl.innerHTML = `
+        <!-- Metadata Card -->
+        <div class="speech-meta-card">
+          <div><strong class="text-ink">행사명:</strong> ${escapeHtml(sp.event)}</div>
+          <div><strong class="text-ink">일시 · 장소:</strong> ${escapeHtml(sp.date)} · ${escapeHtml(sp.location)}</div>
+          <div><strong class="text-ink">말씀자 · 읽기 시간:</strong> ${escapeHtml(sp.speaker)} · ${escapeHtml(sp.readTime)} (오프라인 지원)</div>
+        </div>
+
+        <!-- 30-Second Key Takeaways -->
+        <section class="speech-summary-card space-y-2.5">
+          <div class="pilgrimage-section-label">${ICONS.sparkle}<span>30초 핵심 요약 (4가지 포인트)</span></div>
+          <div class="space-y-2">${takeawaysHtml}</div>
+        </section>
+
+        <!-- Key Quotes -->
+        <section class="space-y-2">
+          <div class="pilgrimage-section-label">${ICONS.bookOpen}<span>핵심 말씀 하이라이트</span></div>
+          <div class="space-y-2">${keyQuotesHtml}</div>
+        </section>
+
+        <!-- Full Transcript E-Book Canvas -->
+        <section class="space-y-2">
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <div class="pilgrimage-section-label" style="margin-bottom:0">${ICONS.bookOpen}<span>말씀 전문</span></div>
+            <span class="text-[11px] font-semibold text-cap">위 ‘가’ 버튼으로 글자 크기 조절</span>
+          </div>
+          <div class="speech-paper">
+            ${paragraphsHtml}
+            ${songHtml}
+          </div>
+        </section>
+      `;
+
+      footerEl.innerHTML = `
+        <div class="grid grid-cols-1 xs:grid-cols-2 gap-2">
+          <button type="button" onclick="copySpeechQuotes('${sp.id}')"
+            class="min-h-[44px] px-3 rounded-xl border border-border bg-bg text-ink font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+            ${ICONS.copy}<span>핵심 말씀 복사</span>
+          </button>
+          ${otherSp ? `
+            <button type="button" onclick="openSpeechModal('${otherSp.id}')"
+              class="min-h-[44px] px-3 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+              <span>${otherSp.id === 'vienna_2015' ? '2015년 50주년 말씀' : '2018년 축승회 말씀'}</span>${ICONS.chevRight}
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      openOverlay('speech');
+      bodyEl.scrollTop = 0;
     }
 
     // =========================================================================
@@ -3390,6 +3818,27 @@
         </div>
       ` : '';
 
+      const speechBtnsHtml = (story.speechIds && story.speechIds.length) ? `
+        <div class="space-y-2">
+          <div class="pilgrimage-section-label">${ICONS.bookOpen}<span>비엔나 참부모님 말씀 전문 읽기 (오프라인)</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${story.speechIds.map(sid => {
+              const sp = PILGRIMAGE_SPEECHES[sid];
+              if (!sp) return '';
+              return `
+                <button type="button" onclick="openSpeechModal('${sp.id}')" class="speech-trigger-btn">
+                  <span class="min-w-0">
+                    <span class="block leading-snug">${escapeHtml(sp.shortBtnTitle)}</span>
+                    <span class="speech-trigger-sub">${escapeHtml(sp.shortBtnSub)}</span>
+                  </span>
+                  <span class="shrink-0">${ICONS.chevRight}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : '';
+
       const photoHtml = story.photo_placeholder ? `
         <div class="pilgrimage-photo-wrap" data-pilgrimage-photo onclick="openPilgrimageLightbox('${story.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPilgrimageLightbox('${story.id}')}" role="button" tabindex="0">
           <img src="${escapeHtml(story.photo_placeholder)}" alt="${escapeHtml(story.title)}"
@@ -3425,6 +3874,7 @@
                 <ul class="pilgrimage-history-list">${historyItems}</ul>
               </div>
               ${quotesHtml}
+              ${speechBtnsHtml}
               ${meditationHtml}
               <button type="button" onclick="goToGuideSection('pilgrimage')" class="pilgrimage-footer-btn">
                 <span>유럽·동유럽 섭리 전체 연표 보기</span>${ICONS.chevRight}
@@ -3958,12 +4408,20 @@
                 </blockquote>
               ` : ''}
 
-              ${jumpDay ? `
-                <div class="pt-1 flex justify-end">
-                  <button type="button" onclick="state.activeTab='itinerary'; selectDay(${jumpDay})"
-                    class="pilgrimage-day-jump w-full xs:w-auto">
-                    <span>${escapeHtml(t.jumpLabel || `Day ${jumpDay} 일정 보기`)}</span>${ICONS.chevRight}
-                  </button>
+              ${(t.speechId || jumpDay) ? `
+                <div class="pt-1 flex flex-wrap items-center justify-end gap-2">
+                  ${t.speechId && PILGRIMAGE_SPEECHES[t.speechId] ? `
+                    <button type="button" onclick="openSpeechModal('${t.speechId}')"
+                      class="pilgrimage-day-jump w-full xs:w-auto">
+                      ${ICONS.bookOpen}<span>말씀 전문 · 핵심 요약 읽기</span>${ICONS.chevRight}
+                    </button>
+                  ` : ''}
+                  ${jumpDay ? `
+                    <button type="button" onclick="state.activeTab='itinerary'; selectDay(${jumpDay})"
+                      class="${t.speechId ? 'pilgrimage-footer-btn xs:w-auto' : 'pilgrimage-day-jump w-full xs:w-auto'}">
+                      <span>${escapeHtml(t.jumpLabel || `Day ${jumpDay} 일정 보기`)}</span>${ICONS.chevRight}
+                    </button>
+                  ` : ''}
                 </div>
               ` : ''}
             </article>
@@ -4561,13 +5019,17 @@
     }
 
     function setupSheetSwipeDismiss() {
-      const handle = document.getElementById('sheet-drag-handle');
-      if (!handle) return;
-      let sy = 0;
-      handle.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
-      handle.addEventListener('touchend', e => {
-        if (e.changedTouches[0].clientY - sy > 55) closeOverlay('attraction');
-      }, { passive: true });
+      const bindDrag = (elId, overlayName) => {
+        const handle = document.getElementById(elId);
+        if (!handle) return;
+        let sy = 0;
+        handle.addEventListener('touchstart', e => { sy = e.touches[0].clientY; }, { passive: true });
+        handle.addEventListener('touchend', e => {
+          if (e.changedTouches[0].clientY - sy > 55) closeOverlay(overlayName);
+        }, { passive: true });
+      };
+      bindDrag('sheet-drag-handle', 'attraction');
+      bindDrag('speech-drag-handle', 'speech');
     }
 
     function scrollPageToTop(smooth) {
