@@ -531,31 +531,47 @@
       margin-top: 0.55rem;
     }
     .pilgrimage-quote-box {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(184, 146, 74, 0.35);
-      border-left: 3.5px solid #B8924A;
-      border-radius: 0.75rem;
-      padding: 0.75rem 0.9rem;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(184, 146, 74, 0.38);
+      border-left: 4px solid #B8924A;
+      border-radius: 0.875rem;
+      padding: 0.9rem 1rem;
+    }
+    .pilgrimage-quote-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 11px;
+      font-weight: 800;
+      color: #8A651D;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.45rem;
     }
     .pilgrimage-quote-text {
-      font-size: 0.9rem;
+      font-size: 0.93rem;
       font-weight: 700;
-      line-height: 1.6;
+      line-height: 1.74;
       color: #1B365D;
     }
+    .pilgrimage-quote-text + .pilgrimage-quote-text {
+      margin-top: 0.5rem;
+    }
     .pilgrimage-quote-source {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
+      line-height: 1.5;
       color: #7A5B1F;
-      margin-top: 0.3rem;
+      margin-top: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed rgba(184, 146, 74, 0.32);
     }
     .pilgrimage-meditation-box {
       background: rgba(27, 54, 93, 0.06);
       border: 1px solid rgba(27, 54, 93, 0.16);
       border-radius: 0.75rem;
-      padding: 0.75rem 0.9rem;
-      font-size: 0.84rem;
-      line-height: 1.6;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.86rem;
+      line-height: 1.68;
       color: #24334A;
     }
     .pilgrimage-photo-wrap {
@@ -583,37 +599,46 @@
     }
     .pilgrimage-footer-btn {
       width: 100%;
-      min-height: 40px;
-      padding: 0.5rem 0.75rem;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
       border-radius: 0.75rem;
-      background: rgba(27, 54, 93, 0.08);
-      border: 1px solid rgba(27, 54, 93, 0.18);
+      background: rgba(27, 54, 93, 0.09);
+      border: 1px solid rgba(27, 54, 93, 0.2);
       color: #1B365D;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.3rem;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.15s ease, transform 0.12s ease;
     }
-    .pilgrimage-footer-btn:hover { background: rgba(27, 54, 93, 0.14); }
+    .pilgrimage-footer-btn:hover { background: rgba(27, 54, 93, 0.15); }
+    .pilgrimage-footer-btn:active { transform: scale(0.99); }
+
+    /* Upgraded Guide Tab: Storytelling Pilgrimage Page */
+    .pilgrimage-page-wrap {
+      max-width: 54rem;
+      margin: 0 auto;
+    }
     .pilgrimage-hero-banner {
-      background: linear-gradient(135deg, #1B365D 0%, #132744 65%, #1E3D6B 100%);
+      background:
+        radial-gradient(circle at 92% 12%, rgba(212, 175, 106, 0.24) 0%, transparent 52%),
+        linear-gradient(135deg, #1B365D 0%, #132744 62%, #1E3E6E 100%);
       border: 1.5px solid #C9A85C;
-      border-radius: 1rem;
-      padding: 1.15rem;
+      border-radius: 1.25rem;
+      padding: 1.2rem;
       color: #FFFFFF;
-      box-shadow: 0 4px 18px rgba(27, 54, 93, 0.18);
+      box-shadow: 0 8px 24px rgba(27, 54, 93, 0.18);
     }
     @media (min-width: 480px) {
-      .pilgrimage-hero-banner { padding: 1.5rem; }
+      .pilgrimage-hero-banner { padding: 1.65rem; }
     }
     .pilgrimage-hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.25rem 0.65rem;
+      padding: 0.28rem 0.72rem;
       border-radius: 9999px;
       background: rgba(201, 168, 92, 0.22);
       border: 1px solid rgba(232, 206, 140, 0.45);
@@ -621,61 +646,189 @@
       font-size: 11px;
       font-weight: 800;
     }
-    .pilgrimage-timeline-item {
-      position: relative;
-      padding-left: 1.35rem;
-      padding-bottom: 1rem;
-    }
-    .pilgrimage-timeline-item:last-child { padding-bottom: 0; }
-    .pilgrimage-timeline-line {
-      position: absolute;
-      left: 5px;
-      top: 16px;
-      bottom: 0;
-      width: 2px;
-      background: linear-gradient(180deg, #C9A85C 0%, rgba(201, 168, 92, 0.25) 100%);
-    }
-    .pilgrimage-timeline-node {
-      position: absolute;
-      left: 0;
-      top: 10px;
-      width: 12px;
-      height: 12px;
+    .pilgrimage-font-helper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-height: 32px;
+      padding: 0.25rem 0.65rem;
       border-radius: 9999px;
-      background: #1B365D;
-      border: 2.5px solid #C9A85C;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
     }
-    .pilgrimage-timeline-box {
-      background: linear-gradient(180deg, #FDFBF5 0%, #F9F5EC 100%);
-      border: 1px solid #DFC99B;
-      border-radius: 1rem;
-      padding: 0.95rem 1rem;
-      box-shadow: 0 2px 10px rgba(27, 54, 93, 0.05);
+    .pilgrimage-font-helper:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .pilgrimage-stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .pilgrimage-stepper-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; }
+    }
+    .pilgrimage-step-pill {
+      min-height: 54px;
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.875rem;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(232, 206, 140, 0.32);
+      color: #FFFFFF;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.15rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .pilgrimage-step-pill:hover {
+      background: rgba(201, 168, 92, 0.24);
+      border-color: rgba(247, 232, 195, 0.65);
+    }
+    .pilgrimage-step-no {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #F3DC9F;
+      letter-spacing: 0.03em;
+    }
+    .pilgrimage-step-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .pilgrimage-section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0 0.15rem;
+    }
+    .pilgrimage-step-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 11px;
+      font-weight: 800;
+      color: #8A651D;
+      letter-spacing: 0.04em;
+    }
+    .pilgrimage-chapter-card {
+      scroll-margin-top: calc(var(--header-h) + var(--safe-top) + 1rem);
+      background: linear-gradient(180deg, #FDFBF5 0%, #F8F3E8 100%);
+      border: 1.5px solid #DEC796;
+      border-radius: 1.125rem;
+      padding: 1.05rem;
+      box-shadow: 0 3px 14px rgba(27, 54, 93, 0.06);
     }
     @media (min-width: 480px) {
-      .pilgrimage-timeline-box { padding: 1.1rem 1.2rem; }
+      .pilgrimage-chapter-card { padding: 1.35rem 1.45rem; }
+    }
+    .pilgrimage-chapter-num {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.65rem;
+      background: #1B365D;
+      color: #F7E8C3;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(27, 54, 93, 0.18);
+    }
+    .pilgrimage-takeaway {
+      background: rgba(27, 54, 93, 0.065);
+      border: 1px solid rgba(27, 54, 93, 0.14);
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #1B365D;
+    }
+    .pilgrimage-takeaway-label {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 0.12rem 0.45rem;
+      border-radius: 0.375rem;
+      background: #1B365D;
+      color: #FFFFFF;
+      margin-right: 0.45rem;
+      vertical-align: 1px;
+    }
+    .pilgrimage-prose {
+      font-size: 0.92rem;
+      line-height: 1.76;
+      color: #2B3648;
+    }
+    .pilgrimage-connector {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0.2rem 0;
+      color: #B8924A;
+    }
+    .pilgrimage-connector-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 9999px;
+      background: rgba(184, 146, 74, 0.13);
+      border: 1px solid rgba(184, 146, 74, 0.3);
+      font-size: 11px;
+      font-weight: 800;
+      color: #8A651D;
     }
     .pilgrimage-day-jump {
       display: inline-flex;
       align-items: center;
-      gap: 0.2rem;
-      padding: 0.28rem 0.65rem;
-      border-radius: 0.5rem;
+      justify-content: center;
+      gap: 0.25rem;
+      min-height: 42px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 0.75rem;
       background: #1B365D;
       color: #FFFFFF;
-      font-size: 11px;
+      font-size: 0.82rem;
       font-weight: 700;
-      transition: opacity 0.15s ease;
+      transition: background-color 0.15s ease, transform 0.12s ease;
     }
-    .pilgrimage-day-jump:hover { opacity: 0.9; }
+    .pilgrimage-day-jump:hover { background: #132744; }
+    .pilgrimage-day-jump:active { transform: scale(0.99); }
+
+    .pilgrimage-glossary-item {
+      background: rgb(var(--c-surface));
+      border: 1px solid rgb(var(--c-border));
+      border-left: 3.5px solid #1B365D;
+      border-radius: 0.875rem;
+      padding: 0.9rem 1rem;
+    }
+    .pilgrimage-closing-cta {
+      background: linear-gradient(135deg, #1B365D 0%, #162E52 100%);
+      border: 1.5px solid #C9A85C;
+      border-radius: 1.125rem;
+      padding: 1.15rem;
+      color: #FFFFFF;
+    }
+    @media (min-width: 480px) {
+      .pilgrimage-closing-cta { padding: 1.4rem 1.5rem; }
+    }
 
     /* Dark Mode Overrides for Pilgrimage Section */
-    html[data-theme="dark"] .pilgrimage-card {
+    html[data-theme="dark"] .pilgrimage-card,
+    html[data-theme="dark"] .pilgrimage-chapter-card {
       background: linear-gradient(180deg, #132038 0%, #0F1A2E 100%);
-      border-color: rgba(212, 175, 106, 0.42);
-      border-top-color: #D4AF6A;
+      border-color: rgba(212, 175, 106, 0.4);
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
+    html[data-theme="dark"] .pilgrimage-card { border-top-color: #D4AF6A; }
     html[data-theme="dark"] .pilgrimage-card-btn:hover { background: rgba(212, 175, 106, 0.06); }
     html[data-theme="dark"] .pilgrimage-eyebrow {
       background: rgba(212, 175, 106, 0.2);
@@ -693,39 +846,55 @@
       color: #E5C98B;
     }
     html[data-theme="dark"] .pilgrimage-card-body { border-top-color: rgba(212, 175, 106, 0.22); }
-    html[data-theme="dark"] .pilgrimage-section-label { color: #E5C98B; }
-    html[data-theme="dark"] .pilgrimage-history-item { color: #DCE4F0; }
+    html[data-theme="dark"] .pilgrimage-section-label,
+    html[data-theme="dark"] .pilgrimage-step-kicker,
+    html[data-theme="dark"] .pilgrimage-quote-badge { color: #E5C98B; }
+    html[data-theme="dark"] .pilgrimage-history-item,
+    html[data-theme="dark"] .pilgrimage-prose { color: #DCE4F0; }
     html[data-theme="dark"] .pilgrimage-dot { background: #D4AF6A; }
     html[data-theme="dark"] .pilgrimage-quote-box {
-      background: rgba(212, 175, 106, 0.08);
-      border-color: rgba(212, 175, 106, 0.28);
+      background: rgba(212, 175, 106, 0.09);
+      border-color: rgba(212, 175, 106, 0.3);
       border-left-color: #D4AF6A;
     }
     html[data-theme="dark"] .pilgrimage-quote-text { color: #F8FAFC; }
-    html[data-theme="dark"] .pilgrimage-quote-source { color: #E5C98B; }
-    html[data-theme="dark"] .pilgrimage-meditation-box {
-      background: rgba(38, 78, 134, 0.28);
-      border-color: rgba(125, 180, 255, 0.25);
-      color: #E2E8F0;
+    html[data-theme="dark"] .pilgrimage-quote-source {
+      color: #E5C98B;
+      border-top-color: rgba(212, 175, 106, 0.25);
+    }
+    html[data-theme="dark"] .pilgrimage-meditation-box,
+    html[data-theme="dark"] .pilgrimage-takeaway {
+      background: rgba(38, 78, 134, 0.3);
+      border-color: rgba(125, 180, 255, 0.28);
+      color: #F1F5F9;
+    }
+    html[data-theme="dark"] .pilgrimage-takeaway-label {
+      background: #D4AF6A;
+      color: #0B1220;
+    }
+    html[data-theme="dark"] .pilgrimage-chapter-num {
+      background: #D4AF6A;
+      color: #0B1220;
+    }
+    html[data-theme="dark"] .pilgrimage-connector-pill {
+      background: rgba(212, 175, 106, 0.14);
+      border-color: rgba(212, 175, 106, 0.32);
+      color: #E5C98B;
     }
     html[data-theme="dark"] .pilgrimage-footer-btn {
-      background: rgba(212, 175, 106, 0.12);
-      border-color: rgba(212, 175, 106, 0.3);
+      background: rgba(212, 175, 106, 0.14);
+      border-color: rgba(212, 175, 106, 0.32);
       color: #F3DC9F;
     }
-    html[data-theme="dark"] .pilgrimage-footer-btn:hover { background: rgba(212, 175, 106, 0.2); }
-    html[data-theme="dark"] .pilgrimage-timeline-box {
-      background: linear-gradient(180deg, #132038 0%, #101B30 100%);
-      border-color: rgba(212, 175, 106, 0.34);
-    }
-    html[data-theme="dark"] .pilgrimage-timeline-node {
-      background: #D4AF6A;
-      border-color: #132038;
-    }
+    html[data-theme="dark"] .pilgrimage-footer-btn:hover { background: rgba(212, 175, 106, 0.22); }
     html[data-theme="dark"] .pilgrimage-day-jump {
-      background: rgba(212, 175, 106, 0.2);
-      border: 1px solid rgba(212, 175, 106, 0.4);
+      background: rgba(212, 175, 106, 0.22);
+      border: 1px solid rgba(212, 175, 106, 0.44);
       color: #F7E8C3;
+    }
+    html[data-theme="dark"] .pilgrimage-day-jump:hover { background: rgba(212, 175, 106, 0.32); }
+    html[data-theme="dark"] .pilgrimage-glossary-item {
+      border-left-color: #D4AF6A;
     }
 
     /* =========================================================================
@@ -1402,54 +1571,80 @@
     const PILGRIMAGE_TIMELINE = [
       {
         id: 'tl-1965',
+        stepNo: '01',
+        shortTitle: '유럽 선교 출발',
         period: '1965년',
+        flags: '🇩🇪🇦🇹',
         region: '독일, 오스트리아 등 유럽 16~17개국',
         title: '제1차 세계순회 및 유럽 성지 택정',
+        takeaway: '문선명 총재께서 유럽 곳곳에 성지를 택정하시며 유럽 선교의 첫 문을 여신 해입니다.',
         summary: '문선명 총재께서 유럽 선교의 공식 출발과 성지 택정으로 유럽 선교의 기반을 마련하심.',
         quote: null,
-        relatedDays: [2, 3]
+        relatedDays: [2, 3],
+        jumpLabel: 'Day 2 독일 뮌헨 일정 보기',
+        nextFlowLabel: '이후 냉전 시대, 철의 장막 너머로'
       },
       {
         id: 'tl-coldwar',
-        period: '냉전기',
+        stepNo: '02',
+        shortTitle: '냉전기 나비작전',
+        period: '냉전기 (1968~1990년대)',
+        flags: '🇩🇪🇭🇺🇸🇰🇨🇿',
         region: '독일 베를린 및 동유럽',
         title: '베를린 평화·통일 염원 선포 및 동유럽 지하 선교 (나비작전)',
+        takeaway: '분단의 상징 베를린에서는 평화를 외쳤고, 공산권 동유럽에서는 오스트리아 빈을 거점으로 ‘나비작전’ 지하선교가 이어졌습니다.',
         summary: '분단의 상징 베를린에서 CARP 세계대회 등 평화와 통일 염원 선포. 공산권 동유럽(체코·헝가리·슬로바키아 등)에서는 지하 선교가 전개되었으며, 중립국 오스트리아(빈)가 동유럽 선교의 핵심 전진기지 역할을 수행함.',
         quote: {
-          text: '동유럽 공산권 국가에서는 지하선교가 전개되었다. 1968년부터 진행된 지하선교는 소련이 해체된 1990년대까지 이어졌다. 그 과정에서 1973년 체코슬로바키아에서 선교사와 신도 여러 명이 투옥되었고, 젊은 청년이 목숨을 잃어 순교하였다. 이에 동유럽 선교는 오스트리아를 거점으로 하여 모든 면에서 극비리에 진행되었다. 마치 애벌레가 오랜 인내의 시간을 보낸 뒤에 나비가 되듯, 오랜 고난의 기간을 참아내야만 했던 동유럽 공산국가에서의 지하선교 활동은 ‘나비작전’이라고 불렸다.',
+          text: '동유럽 공산권 국가에서는 지하선교가 전개되었다. 1968년부터 진행된 지하선교는 소련이 해체된 1990년대까지 이어졌다. 그 과정에서 1973년 체코슬로바키아에서 선교사와 신도 여러 명이 투옥되었고, 젊은 청년이 목숨을 잃어 순교하였다.\n이에 동유럽 선교는 오스트리아를 거점으로 하여 모든 면에서 극비리에 진행되었다. 마치 애벌레가 오랜 인내의 시간을 보낸 뒤에 나비가 되듯, 오랜 고난의 기간을 참아내야만 했던 동유럽 공산국가에서의 지하선교 활동은 ‘나비작전’이라고 불렸다.',
           source: '참부모론 해설, 제8장 참부모님의 구원섭리 > 5. 평화이상세계 실현을 위한 참부모님의 섭리 > 1) 승공운동과 남북통일운동: (1) 승공운동 — p. 434'
         },
-        relatedDays: [5, 6, 7, 8]
+        relatedDays: [5, 6, 7, 8],
+        jumpLabel: 'Day 5~7 동유럽 일정 보기',
+        nextFlowLabel: '50년의 세월이 흘러 2015년'
       },
       {
         id: 'tl-2015',
+        stepNo: '03',
+        shortTitle: '50주년 새 봉화',
         period: '2015년 5월',
+        flags: '🇦🇹🇩🇪',
         region: '오스트리아 빈, 독일',
         title: '한학자 총재 유럽선교 50주년 기념 순회',
+        takeaway: '유럽 선교 50주년을 맞아 새로운 도약을 선포하고, 빈 유엔 제3사무국에서 한반도 평화 비전을 제시하셨습니다.',
         summary: '유럽선교 50주년을 기념하는 순회와 함께 빈 유엔 제3사무국에서 유엔 제5사무국 한반도 유치를 제안하심.',
         quote: {
           text: '유럽선교 50주년이 되는 이날을 기점으로 유럽에서 새로운 봉화가 들려지길 바란다.',
           source: '2015년 5월 · 오스트리아 빈'
         },
-        relatedDays: [3, 4]
+        relatedDays: [3, 4],
+        jumpLabel: 'Day 3~4 오스트리아 빈 일정 보기',
+        nextFlowLabel: '그 평화의 염원은 2018년 빈으로'
       },
       {
         id: 'tl-2018',
+        stepNo: '04',
+        shortTitle: '인류의 봄 선포',
         period: '2018년 4월 29일',
+        flags: '🇦🇹',
         region: '오스트리아 빈',
         title: '유럽평화전진대회',
+        takeaway: '유럽이 세계 평화와 희망을 여는 ‘인류의 봄’이 되기를 바라는 메시지를 선포하셨습니다.',
         summary: '기조연설을 통해 유럽이 인류의 희망과 평화를 열어가는 중심이 되기를 바라는 평화 메시지를 선포하심.',
         quote: {
           text: '인류의 봄을 이루는 유럽이 되길 바란다.',
           source: '2018년 4월 29일 · 오스트리아 빈 유럽평화전진대회'
         },
-        relatedDays: [3, 4]
+        relatedDays: [3, 4],
+        jumpLabel: 'Day 4 비엔나 일정 보기',
+        nextFlowLabel: ''
       }
     ];
 
     const PILGRIMAGE_STORIES = {
       germany_1965: {
         id: 'germany_1965',
+        stageNo: '1구간 · 시작',
+        flags: '🇩🇪',
         days: [2],
         dayLabel: 'Day 2',
         region: '독일 · 뮌헨',
@@ -1463,6 +1658,8 @@
       },
       vienna_2018: {
         id: 'vienna_2018',
+        stageNo: '2구간 · 거점',
+        flags: '🇦🇹',
         days: [3, 4],
         dayLabel: 'Day 3 ~ Day 4',
         region: '오스트리아 · 잘츠부르크 & 비엔나(빈)',
@@ -1487,6 +1684,8 @@
       },
       eastern_europe_mission: {
         id: 'eastern_europe_mission',
+        stageNo: '3구간 · 나비작전',
+        flags: '🇭🇺🇸🇰🇨🇿',
         days: [5, 6, 7],
         dayLabel: 'Day 5 ~ Day 7',
         region: '헝가리(부다페스트) · 슬로바키아(브라티슬라바) · 체코(체스키크롬로프·프라하)',
@@ -1496,7 +1695,7 @@
         ],
         quotes: [
           {
-            text: '동유럽 공산권 국가에서는 지하선교가 전개되었다. 1968년부터 진행된 지하선교는 소련이 해체된 1990년대까지 이어졌다. 그 과정에서 1973년 체코슬로바키아에서 선교사와 신도 여러 명이 투옥되었고, 젊은 청년이 목숨을 잃어 순교하였다. 이에 동유럽 선교는 오스트리아를 거점으로 하여 모든 면에서 극비리에 진행되었다. 마치 애벌레가 오랜 인내의 시간을 보낸 뒤에 나비가 되듯, 오랜 고난의 기간을 참아내야만 했던 동유럽 공산국가에서의 지하선교 활동은 ‘나비작전’이라고 불렸다.',
+            text: '동유럽 공산권 국가에서는 지하선교가 전개되었다. 1968년부터 진행된 지하선교는 소련이 해체된 1990년대까지 이어졌다. 그 과정에서 1973년 체코슬로바키아에서 선교사와 신도 여러 명이 투옥되었고, 젊은 청년이 목숨을 잃어 순교하였다.\n이에 동유럽 선교는 오스트리아를 거점으로 하여 모든 면에서 극비리에 진행되었다. 마치 애벌레가 오랜 인내의 시간을 보낸 뒤에 나비가 되듯, 오랜 고난의 기간을 참아내야만 했던 동유럽 공산국가에서의 지하선교 활동은 ‘나비작전’이라고 불렸다.',
             source: '참부모론 해설, 제8장 참부모님의 구원섭리 > 5. 평화이상세계 실현을 위한 참부모님의 섭리 > 1) 승공운동과 남북통일운동: (1) 승공운동 — p. 434'
           }
         ],
@@ -1505,6 +1704,8 @@
       },
       berlin_carp: {
         id: 'berlin_carp',
+        stageNo: '4구간 · 평화통일',
+        flags: '🇩🇪',
         days: [8],
         dayLabel: 'Day 8',
         region: '독일 · 베를린',
@@ -1518,6 +1719,25 @@
       }
     };
     const PILGRIMAGE_STORY_LIST = Object.values(PILGRIMAGE_STORIES);
+
+    const PILGRIMAGE_GLOSSARY = [
+      {
+        term: '성지 택정 (1965)',
+        desc: '문선명 총재께서 세계순회 중 각 나라 선교의 중심이 될 거룩한 땅을 정하고 기도하신 역사적 출발점입니다.'
+      },
+      {
+        term: '나비작전 (1968~1990년대)',
+        desc: '애벌레가 오랜 인내 끝에 나비가 되듯, 공산권 동유럽에서 오스트리아 빈을 거점으로 극비리에 전개된 지하선교 활동입니다.'
+      },
+      {
+        term: 'CARP 세계대회 (베를린)',
+        desc: '동서 분단의 상징이었던 베를린에서 세계 청년들이 모여 평화와 통일을 외쳤던 국제 청년 평화 운동입니다.'
+      },
+      {
+        term: '유엔 제5사무국 한반도 유치 제안',
+        desc: '2015년 5월 한학자 총재께서 오스트리아 빈 유엔 제3사무국을 방문해 한반도와 동북아 평화를 위해 제안하신 비전입니다.'
+      }
+    ];
 
     // =========================================================================
     // 6. 10-DAY ITINERARY (WITH MEAL SUMMARY & ESTIMATED TRANSIT DURATION)
@@ -2027,6 +2247,8 @@
       try { localStorage.setItem(KEY_FONT, size); } catch (e) {}
       const label = document.getElementById('font-cycle-label');
       if (label) label.textContent = size === 'xlarge' ? '가 최대' : size === 'large' ? '가 크게' : '가 보통';
+      const pLabel = document.getElementById('pilgrimage-font-helper-label');
+      if (pLabel) pLabel.textContent = size === 'xlarge' ? '가 글자 최대' : size === 'large' ? '가 글자 크게' : '가 글자 키우기';
     }
 
     function cycleFontSize() {
@@ -3120,6 +3342,20 @@
       if (status) status.textContent = '기기에 자동 저장됨';
     }
 
+    function renderQuoteParagraphs(text) {
+      const parts = String(text || '').split('\n').filter(Boolean);
+      return parts.map((p, idx) => {
+        const openQ = idx === 0 ? '“' : '';
+        const closeQ = idx === parts.length - 1 ? '”' : '';
+        return `<p class="pilgrimage-quote-text">${openQ}${escapeHtml(p)}${closeQ}</p>`;
+      }).join('');
+    }
+
+    function scrollToPilgrimageChapter(chapterId) {
+      const el = document.getElementById(`chapter-${chapterId}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function renderPilgrimageCard(dayData) {
       const story = dayData && dayData.pilgrimageId ? PILGRIMAGE_STORIES[dayData.pilgrimageId] : null;
       if (!story) return '';
@@ -3135,10 +3371,11 @@
       const quotesHtml = (story.quotes && story.quotes.length) ? `
         <div>
           <div class="pilgrimage-section-label">${ICONS.sparkle}<span>주요 말씀</span></div>
-          <div class="space-y-2">
+          <div class="space-y-2.5">
             ${story.quotes.map(q => `
               <blockquote class="pilgrimage-quote-box">
-                <p class="pilgrimage-quote-text">“${escapeHtml(q.text)}”</p>
+                <div class="pilgrimage-quote-badge">${ICONS.sparkle}<span>참부모님 말씀</span></div>
+                ${renderQuoteParagraphs(q.text)}
                 <footer class="pilgrimage-quote-source">— ${escapeHtml(q.source)}</footer>
               </blockquote>
             `).join('')}
@@ -3680,81 +3917,181 @@
       let bodyHtml = '';
 
       if (state.guideSection === 'pilgrimage') {
-        const timelineCardsHtml = PILGRIMAGE_TIMELINE.map((t, idx) => {
+        const fontLabel = state.fontSize === 'xlarge' ? '글자 최대' : state.fontSize === 'large' ? '글자 크게' : '글자 키우기';
+
+        const stepperHtml = PILGRIMAGE_TIMELINE.map(t => `
+          <button type="button" onclick="scrollToPilgrimageChapter('${t.id}')" class="pilgrimage-step-pill">
+            <span class="pilgrimage-step-no">${t.stepNo} · ${escapeHtml(t.period.split(' ')[0])}</span>
+            <span class="pilgrimage-step-name">${escapeHtml(t.shortTitle)}</span>
+          </button>
+        `).join('');
+
+        const chapterCardsHtml = PILGRIMAGE_TIMELINE.map((t, idx) => {
           const isLast = idx === PILGRIMAGE_TIMELINE.length - 1;
           const jumpDay = t.relatedDays && t.relatedDays.length ? t.relatedDays[0] : null;
           return `
-            <div class="pilgrimage-timeline-item">
-              ${!isLast ? '<div class="pilgrimage-timeline-line" aria-hidden="true"></div>' : ''}
-              <div class="pilgrimage-timeline-node" aria-hidden="true"></div>
-              <article class="pilgrimage-timeline-box space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <article id="chapter-${t.id}" class="pilgrimage-chapter-card space-y-3">
+              <div class="flex items-start gap-2.5">
+                <span class="pilgrimage-chapter-num" aria-hidden="true">${t.stepNo}</span>
+                <div class="min-w-0 flex-1 space-y-1">
                   <div class="flex flex-wrap items-center gap-1.5">
                     <span class="pilgrimage-eyebrow">${escapeHtml(t.period)}</span>
-                    <span class="pilgrimage-region-tag">${escapeHtml(t.region)}</span>
+                    <span class="pilgrimage-region-tag">${t.flags || ''} ${escapeHtml(t.region)}</span>
                   </div>
-                  ${jumpDay ? `
-                    <button type="button" onclick="state.activeTab='itinerary'; selectDay(${jumpDay})" class="pilgrimage-day-jump">
-                      <span>Day ${jumpDay} 일정</span>${ICONS.chevRight}
-                    </button>
-                  ` : ''}
+                  <h3 class="text-base sm:text-lg font-extrabold text-ink leading-snug">${escapeHtml(t.title)}</h3>
                 </div>
-                <h3 class="text-sm xs:text-base font-extrabold text-ink leading-snug">${escapeHtml(t.title)}</h3>
-                <p class="text-xs xs:text-sm text-sub leading-relaxed">${escapeHtml(t.summary)}</p>
-                ${t.quote ? `
-                  <blockquote class="pilgrimage-quote-box">
-                    <p class="pilgrimage-quote-text">“${escapeHtml(t.quote.text)}”</p>
-                    <footer class="pilgrimage-quote-source">— ${escapeHtml(t.quote.source)}</footer>
-                  </blockquote>
-                ` : ''}
-              </article>
-            </div>
+              </div>
+
+              ${t.takeaway ? `
+                <div class="pilgrimage-takeaway">
+                  <span class="pilgrimage-takeaway-label">핵심 한 줄</span>${escapeHtml(t.takeaway)}
+                </div>
+              ` : ''}
+
+              <p class="pilgrimage-prose">${escapeHtml(t.summary)}</p>
+
+              ${t.quote ? `
+                <blockquote class="pilgrimage-quote-box">
+                  <div class="pilgrimage-quote-badge">${ICONS.sparkle}<span>참부모님 말씀</span></div>
+                  ${renderQuoteParagraphs(t.quote.text)}
+                  <footer class="pilgrimage-quote-source">— ${escapeHtml(t.quote.source)}</footer>
+                </blockquote>
+              ` : ''}
+
+              ${jumpDay ? `
+                <div class="pt-1 flex justify-end">
+                  <button type="button" onclick="state.activeTab='itinerary'; selectDay(${jumpDay})"
+                    class="pilgrimage-day-jump w-full xs:w-auto">
+                    <span>${escapeHtml(t.jumpLabel || `Day ${jumpDay} 일정 보기`)}</span>${ICONS.chevRight}
+                  </button>
+                </div>
+              ` : ''}
+            </article>
+            ${!isLast ? `
+              <div class="pilgrimage-connector" aria-hidden="true">
+                <span class="pilgrimage-connector-pill">${ICONS.chevDown}<span>${escapeHtml(t.nextFlowLabel || '다음 이야기')}</span></span>
+              </div>
+            ` : ''}
           `;
         }).join('');
 
-        const storyIndexHtml = PILGRIMAGE_STORY_LIST.map(s => `
-          <article class="pilgrimage-card p-4 space-y-2.5 flex flex-col justify-between">
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="pilgrimage-eyebrow">${escapeHtml(s.dayLabel)}</span>
-                <span class="pilgrimage-region-tag">${escapeHtml(s.region)}</span>
+        const storyIndexHtml = PILGRIMAGE_STORY_LIST.map(s => {
+          const highlightText = s.meditation
+            ? s.meditation
+            : (s.quotes && s.quotes[0] ? `“${s.quotes[0].text}”` : '');
+          const highlightTitle = s.meditation ? '이곳에서의 묵상 포인트' : '대표 말씀';
+          return `
+            <article class="pilgrimage-card p-4 xs:p-5 space-y-3 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  <span class="pilgrimage-eyebrow">${escapeHtml(s.stageNo || s.dayLabel)}</span>
+                  <span class="pilgrimage-region-tag">${s.flags || ''} ${escapeHtml(s.dayLabel)}</span>
+                </div>
+                <div class="text-xs font-bold text-sub">${escapeHtml(s.region)}</div>
+                <h4 class="text-base font-extrabold text-ink leading-snug">${escapeHtml(s.title)}</h4>
+                <p class="text-xs xs:text-sm text-sub leading-relaxed">${escapeHtml((s.history && s.history[0]) || '')}</p>
+                ${highlightText ? `
+                  <div class="pilgrimage-meditation-box">
+                    <div class="text-[11px] font-extrabold text-navy mb-0.5">${highlightTitle}</div>
+                    <p class="text-xs leading-relaxed">${escapeHtml(highlightText)}</p>
+                  </div>
+                ` : ''}
               </div>
-              <h4 class="text-sm xs:text-base font-extrabold text-ink leading-snug">${escapeHtml(s.title)}</h4>
-              <p class="text-xs text-sub leading-relaxed">${escapeHtml((s.history && s.history[0]) || '')}</p>
-            </div>
-            <button type="button" onclick="state.activeTab='itinerary'; selectDay(${s.days[0]})" class="pilgrimage-footer-btn">
-              <span>${escapeHtml(s.dayLabel)} 성지순례 카드 보기</span>${ICONS.chevRight}
-            </button>
-          </article>
-        `).join('');
+              <button type="button" onclick="state.activeTab='itinerary'; selectDay(${s.days[0]})" class="pilgrimage-footer-btn">
+                <span>${escapeHtml(s.dayLabel)} 일정 · 말씀 열기</span>${ICONS.chevRight}
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        const glossaryBodyHtml = `
+          <div class="grid grid-cols-1 fold:grid-cols-2 gap-3">
+            ${PILGRIMAGE_GLOSSARY.map(g => `
+              <div class="pilgrimage-glossary-item space-y-1">
+                <div class="text-sm font-extrabold text-ink">${escapeHtml(g.term)}</div>
+                <p class="text-xs xs:text-sm text-sub leading-relaxed">${escapeHtml(g.desc)}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
 
         bodyHtml = `
-          <div class="space-y-4 sm:space-y-5">
-            <section class="pilgrimage-hero-banner space-y-2.5">
+          <div class="pilgrimage-page-wrap space-y-5">
+            <!-- Hero Story Introduction + 4-Step Quick Flow -->
+            <section class="pilgrimage-hero-banner space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="pilgrimage-hero-pill">${ICONS.bookOpen}<span>참부모님 유럽·동유럽 섭리 역사</span></span>
-                <span class="text-[11px] font-semibold text-white/75">오프라인 100% 지원</span>
+                <span class="pilgrimage-hero-pill">${ICONS.bookOpen}<span>누구나 쉽게 읽는 성지순례 이야기</span></span>
+                <button type="button" onclick="cycleFontSize()" class="pilgrimage-font-helper" aria-label="글자 크기 변경">
+                  <span id="pilgrimage-font-helper-label">가 ${fontLabel}</span>
+                </button>
               </div>
-              <h2 class="text-lg xs:text-xl sm:text-2xl font-extrabold text-white leading-snug">유럽·동유럽 성지순례 개요 및 주요 연표</h2>
-              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                1965년 제1차 세계순회와 유럽 성지 택정으로부터 냉전기 동유럽 지하 선교와 베를린 평화 운동, 2015년 유럽선교 50주년 순회, 2018년 빈 유럽평화전진대회까지 이어진 섭리의 발자취를 되새기는 성지순례입니다.
-              </p>
+
+              <div class="space-y-1.5">
+                <h2 class="text-lg xs:text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                  참부모님 유럽·동유럽 순회 역사 및 말씀
+                </h2>
+                <p class="text-xs xs:text-sm text-slate-200 leading-relaxed">
+                  1965년 유럽 선교의 첫 출발부터, 철의 장막 너머 지켜낸 ‘나비작전’ 지하선교, 2015년 50주년 순회와 2018년 평화의 메시지까지 — 아래 4가지 이야기를 순서대로 천천히 따라가 보세요.
+                </p>
+              </div>
+
+              <div class="space-y-1.5 pt-1">
+                <div class="text-[11px] font-bold text-blue-200">원하는 시기를 누르면 바로 이동합니다</div>
+                <div class="pilgrimage-stepper-grid">${stepperHtml}</div>
+              </div>
             </section>
 
+            <!-- STEP 1: Chronological Story Chapters -->
             <section class="space-y-3">
-              <div class="px-0.5">
-                <h3 class="text-base sm:text-lg font-extrabold text-ink">유럽·동유럽 섭리 주요 연표</h3>
-                <p class="text-xs text-cap">연표의 일차 버튼을 누르면 해당 일정 카드와 성지순례 말씀으로 이동합니다</p>
+              <div class="pilgrimage-section-head">
+                <span class="pilgrimage-step-kicker">${ICONS.bookOpen}<span>STEP 1 · 시간 순서로 읽는 이야기</span></span>
+                <h3 class="text-base sm:text-lg font-extrabold text-ink">유럽·동유럽 섭리 4가지 핵심 장면</h3>
+                <p class="text-xs xs:text-sm text-sub">위에서 아래로 물 흐르듯 읽어 내려가시면 이번 성지순례의 의미가 한눈에 들어옵니다.</p>
               </div>
-              <div>${timelineCardsHtml}</div>
+              <div class="space-y-2">${chapterCardsHtml}</div>
             </section>
 
-            <section class="space-y-3">
-              <div class="px-0.5">
-                <h3 class="text-base sm:text-lg font-extrabold text-ink">일정별 성지순례 구간 (Day 2 – Day 8)</h3>
-                <p class="text-xs text-cap">각 일차별 일정 탭 상단에서도 동일한 역사 및 말씀 카드를 열람할 수 있습니다</p>
+            <!-- STEP 2: Connecting History to Our 5-Country Route -->
+            <section class="space-y-3 pt-1">
+              <div class="pilgrimage-section-head">
+                <span class="pilgrimage-step-kicker">${ICONS.compass}<span>STEP 2 · 이번 여정과 연결하기</span></span>
+                <h3 class="text-base sm:text-lg font-extrabold text-ink">우리가 걷는 5개국 성지순례 4구간</h3>
+                <p class="text-xs xs:text-sm text-sub">구간 카드를 누르면 해당 날짜의 일정과 성지순례 말씀으로 바로 이동합니다.</p>
               </div>
               <div class="grid grid-cols-1 fold:grid-cols-2 gap-3.5">${storyIndexHtml}</div>
+            </section>
+
+            <!-- STEP 3: Easy Glossary for All Ages -->
+            <section class="pt-1">
+              ${renderCollapsibleCard({
+                key: 'guidePilgrimageGlossary',
+                titleHtml: '<h3 class="text-sm xs:text-base font-extrabold text-ink">STEP 3 · 처음 접하는 용어 쉽게 알기</h3>',
+                badgeHtml: '<span class="pilgrimage-region-tag">핵심 4가지</span>',
+                summaryText: '성지 택정 · 나비작전 · CARP 세계대회 · 유엔 제5사무국 쉬운 해설 보기',
+                defaultOpen: true,
+                bodyHtml: glossaryBodyHtml
+              })}
+            </section>
+
+            <!-- Gentle Closing Transition CTA -->
+            <section class="pilgrimage-closing-cta space-y-3">
+              <div class="space-y-1">
+                <div class="text-xs font-bold text-blue-200">성지순례 준비 완료 · 오프라인 100% 지원</div>
+                <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug">이제 실제 10일 동선과 일정을 함께 살펴볼까요?</h3>
+                <p class="text-xs xs:text-sm text-slate-200 leading-relaxed">
+                  일정 탭의 Day 2~Day 8 상단에서도 이동 중에 언제든 성지순례 역사와 말씀을 다시 펼쳐 보실 수 있습니다.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 xs:grid-cols-2 gap-2">
+                <button type="button" onclick="state.activeTab='itinerary'; selectDay(2)"
+                  class="min-h-[46px] px-4 rounded-xl bg-white text-[#0F172A] hover:bg-slate-50 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                  <span>Day 2 첫 성지순례 일정 보기</span>${ICONS.chevRight}
+                </button>
+                <button type="button" onclick="printSummary()"
+                  class="min-h-[46px] px-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors">
+                  ${ICONS.printer}<span>A4 요약표 인쇄 / PDF</span>
+                </button>
+              </div>
             </section>
           </div>
         `;
@@ -4187,7 +4524,7 @@
         <table>
           <thead><tr><th style="width:18%">시기 · 지역</th><th style="width:26%">주요 섭리</th><th>역사 및 말씀</th></tr></thead>
           <tbody>
-            ${PILGRIMAGE_TIMELINE.map(t => `<tr><td><strong>${escapeHtml(t.period)}</strong><br/>${escapeHtml(t.region)}</td><td><strong>${escapeHtml(t.title)}</strong></td><td>${escapeHtml(t.summary)}${t.quote ? `<br/><em>“${escapeHtml(t.quote.text)}”</em>` : ''}</td></tr>`).join('')}
+            ${PILGRIMAGE_TIMELINE.map(t => `<tr><td><strong>${escapeHtml(t.period)}</strong><br/>${escapeHtml(t.region)}</td><td><strong>${escapeHtml(t.title)}</strong></td><td>${escapeHtml(t.summary)}${t.quote ? `<br/><em>“${escapeHtml(t.quote.text).replace(/\n/g, ' ')}”</em>` : ''}</td></tr>`).join('')}
           </tbody>
         </table>
       `;
