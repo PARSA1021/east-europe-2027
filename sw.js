@@ -1,4 +1,4 @@
-const CACHE_NAME = 'east-europe-2027-v3';
+const CACHE_NAME = 'east-europe-2027-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -41,7 +41,13 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(req).then((cached) => {
+            if (cached) return cached;
+            if (req.mode === 'navigate') return caches.match('./index.html');
+            return new Response('', { status: 404 });
+          })
+        )
     );
     return;
   }
