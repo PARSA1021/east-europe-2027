@@ -496,21 +496,24 @@ const ITINERARY = [
 
 // Packing-Flow Categorized Checklist (pack: 'carryon' | 'checked' | 'pocket')
 const CHECKLIST_DEFAULT = [
-  { id: 'req-1', category: 'required', pack: 'carryon', title: '여권 / 항공 이티켓', desc: '유효기간 6개월 이상 확인 · 앱 설치 시 출력 불필요', checked: false },
-  { id: 'req-8', category: 'required', pack: 'carryon', title: '카드 / 유로 소액권 환전 (10·20·50유로)', desc: '100유로 지폐는 현지에서 사용하기에 단위가 크므로, 10유로·20유로·50유로 등 소액권 지폐로 준비하는 것을 권장합니다. 해외 결제 카드(트래블월렛/트래블로그 추천) 지참 · 현금은 반드시 기내 휴대.', checked: false },
-  { id: 'req-6', category: 'required', pack: 'carryon', title: '해외 데이터 로밍 (eSIM QR)', desc: '이메일 eSIM QR코드 출발 전 미리 스캔', checked: false },
-  { id: 'req-5', category: 'required', pack: 'carryon', title: '비상약품 (조제약 포함)', desc: '진통제·소화제·지사제·감기약·멀미약·반창고 (처방약은 기내 휴대 권장)', checked: false },
+  { id: 'req-1', category: 'required', pack: 'carryon', title: '여권 (1/5 수원대교회 출발 전 반드시 재확인!) / 이티켓', desc: '★필수★ 1월 5일(화) 수원대교회 집결 시 여권을 확인하고 또 확인해 꼭 지참하세요! (유효기간 6개월 이상 · 앱 설치 시 이티켓 출력 불필요)', checked: false },
+  { id: 'req-9', category: 'required', pack: 'carryon', title: '필수 준비비 현금 10만원 (원화 · 유로 용돈과 별도!)', desc: '★필수★ ① eSIM(이심칩) ② 현지 뮌헨교회 방문 헌금 ③ 출발·귀국일 공항 왕복 버스비 포함. 개인 유로 용돈과 별도로 원화 10만원을 준비하세요.', checked: false },
+  { id: 'req-5', category: 'required', pack: 'carryon', title: '개인 복용약 + 종합감기·몸살약 (각자 필수 지참!)', desc: '★가장 중요★ 개인 처방약은 반드시 기내 휴대! 추운 날씨로 감기·몸살이 많아 작년·재작년에도 공용 상비약이 부족했습니다. 종합감기약·몸살약을 각자 조금씩 꼭 챙겨 오세요.', checked: false },
+  { id: 'req-8', category: 'required', pack: 'carryon', title: '해외 결제 카드 / 유로 소액권 용돈 (10·20·50유로)', desc: '100유로 지폐는 현지에서 사용하기에 단위가 크므로, 10유로·20유로·50유로 등 소액권 지폐로 준비하는 것을 권장합니다. 체코·헝가리는 현지 환전 가능 · 비자/마스터(트래블월렛·트래블로그) 권장 · 현금은 반드시 기내 휴대.', checked: false },
+  { id: 'req-6', category: 'required', pack: 'carryon', title: '해외 데이터 로밍 (eSIM — 준비비 10만원 포함)', desc: '준비비 10만원에 eSIM 포함 · 안내받은 eSIM QR코드는 출발 전 미리 확인 및 등록', checked: false },
+  { id: 'opt-8', category: 'optional', pack: 'carryon', title: '현지 이동용 크로스백 (여권·지갑·휴대폰 보관)', desc: '현지 도보 이동 시 여권·지갑·스마트폰을 안전하고 편하게 보관하기 좋습니다. (충전기·우산·얇은 자켓용 백팩도 선택 추천)', checked: false },
   { id: 'opt-2', category: 'optional', pack: 'carryon', title: '보조배터리 (반드시 기내 휴대)', desc: '위탁 수하물 절대 금지 · 반드시 기내 가방에 보관', checked: false },
   { id: 'opt-4', category: 'optional', pack: 'carryon', title: '휴대용 물티슈 / 립밤', desc: '기내 건조함 및 차량 이동 시 유용', checked: false },
+  { id: 'opt-3', category: 'optional', pack: 'carryon', title: '동전지갑', desc: '유로·체코·헝가리 동전 및 유료 화장실(€0.5~1) 대비', checked: false },
+  { id: 'req-3', category: 'required', pack: 'checked', title: '가장 두꺼운 패딩 & 방한용품 (장갑·목도리·털모자)', desc: '1월 동유럽은 한국 겨울과 비슷한 영하·눈 날씨! 가장 따뜻한 패딩, 장갑, 목도리, 털모자, 핫팩을 꼭 챙기세요.', checked: false },
+  { id: 'req-4', category: 'required', pack: 'checked', title: '따뜻하고 젖지 않는 신발 (반드시 2켤레!)', desc: '★필수★ 비·눈에 젖을 수 있으므로 반드시 여분 1켤레 더(총 2켤레) 준비! 발이 시리고 미끄러운 곳이 많아 따뜻하고 편한 방수 신발 권장.', checked: false },
   { id: 'req-2', category: 'required', pack: 'checked', title: '세면도구 (100ml 초과 액체는 위탁)', desc: '샴푸, 바디워시, 치약, 칫솔 등 (호텔 어메니티 품질 낮음)', checked: false },
-  { id: 'req-3', category: 'required', pack: 'checked', title: '의류 (두꺼운 패딩·방한용품)', desc: '1월 독일·동유럽은 영하·눈 대비 필수 (장갑·목도리·핫팩)', checked: false },
-  { id: 'req-4', category: 'required', pack: 'checked', title: '편한 신발 (2켤레)', desc: '돌길·장시간 도보 대비 운동화 등 2켤레 권장', checked: false },
   { id: 'req-7', category: 'required', pack: 'checked', title: '멀티 어댑터 (유럽 220V)', desc: '독일·동유럽 호환 어댑터 (구멍 굵기 차이 대비)', checked: false },
+  { id: 'opt-6', category: 'optional', pack: 'checked', title: '한식 반찬·즉석국 (★캔 김치만! 비닐 김치 절대 금지)', desc: '❌비닐 포장 김치는 비행기 기압차로 캐리어 안에서 터질 수 있어 절대 금지! 반드시 캔 김치로 준비. 튜브형 고추장·김·참치캔·장조림·컵라면·즉석 된장국/미역국 추천(호텔 포트 활용·아침 조식 곁들임).', checked: false },
+  { id: 'opt-9', category: 'optional', pack: 'checked', title: '텀블러 (호텔 조식 커피 담아가기 추천)', desc: '매일 아침 호텔 조식 때 제공되는 커피를 텀블러에 담아 이동하면서 따뜻하게 마실 수 있습니다.', checked: false },
   { id: 'opt-1', category: 'optional', pack: 'checked', title: '슬리퍼 (객실·샤워용)', desc: '유럽 3-4성급 호텔은 일회용 슬리퍼 미제공', checked: false },
   { id: 'opt-5', category: 'optional', pack: 'checked', title: '따뜻한 겨울용 잠옷', desc: '라디에이터 난방으로 한국보다 실내가 덜 따뜻함', checked: false },
-  { id: 'opt-6', category: 'optional', pack: 'checked', title: '인스턴트 한식 (컵라면·튜브형 고추장)', desc: '식당 반입 금지이나 튜브형 소스는 가볍게 곁들임 가능', checked: false },
-  { id: 'opt-7', category: 'optional', pack: 'checked', title: '개인 헤어드라이기', desc: '호텔 드라이기 바람이 약하므로 필요 시 지참', checked: false },
-  { id: 'opt-3', category: 'optional', pack: 'carryon', title: '동전지갑', desc: '유로·체코·헝가리 동전 및 유료 화장실(€0.5~1) 대비', checked: false }
+  { id: 'opt-7', category: 'optional', pack: 'checked', title: '개인 헤어드라이기', desc: '호텔 드라이기 바람이 약하므로 필요 시 지참', checked: false }
 ];
 
 // 5-Country Survival Phrases

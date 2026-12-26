@@ -83,18 +83,15 @@ function loadState() {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length) {
-        // Migrate old items without 'pack' tag & refresh updated default copy cleanly
-        const defaultLookup = {};
-        CHECKLIST_DEFAULT.forEach(i => { defaultLookup[i.id] = i; });
-        state.checklist = parsed.map(i => {
-          const def = defaultLookup[i.id];
-          const migrated = { ...i, pack: i.pack || (def && def.pack) || 'checked' };
-          if (i.id === 'req-8' && def && /100유로 이하/.test(migrated.title || '')) {
-            migrated.title = def.title;
-            migrated.desc = def.desc;
-          }
-          return migrated;
+        // Non-destructive migration: preserve checked status + custom items, sync updated built-in copy & add new built-in items
+        const savedById = {};
+        parsed.forEach(i => { savedById[i.id] = i; });
+        const customItems = parsed.filter(i => i.category === 'custom');
+        const syncedDefaults = CHECKLIST_DEFAULT.map(def => {
+          const prev = savedById[def.id];
+          return { ...def, checked: prev ? Boolean(prev.checked) : false };
         });
+        state.checklist = [...syncedDefaults, ...customItems];
       } else {
         state.checklist = JSON.parse(JSON.stringify(CHECKLIST_DEFAULT));
       }
@@ -960,7 +957,7 @@ function renderSearchResults(rawQuery) {
       <div class="space-y-3">
         <div class="text-xs font-bold text-cap">자주 찾는 키워드</div>
         <div class="flex flex-wrap gap-1.5">
-          ${['수원대교회', '성지순례', '말씀', '벨베데레', '판도로프', '부다페스트', '프라하', '베를린', '환전', '호텔', '112'].map(kw => `
+          ${['10만원', '캔 김치', '감기약', '수원대교회', '성지순례', '말씀', '벨베데레', '부다페스트', '프라하', '환전', '호텔'].map(kw => `
             <button type="button" onclick="document.getElementById('global-search-input').value='${kw}'; renderSearchResults('${kw}')"
               class="px-3 py-1.5 rounded-full bg-bg border border-border text-xs font-bold text-ink hover:border-cobalt">${kw}</button>
           `).join('')}
@@ -1033,6 +1030,12 @@ function renderSearchResults(rawQuery) {
   }
   if ('환율 유로 포린트 코루나 계산기 팁 eur huf czk'.includes(q) || q.includes('환전') || q.includes('환율')) {
     hits.push({ type: '도구', badge: '오프라인', title: '동유럽 3개 통화 환율·팁 계산기', sub: 'EUR · HUF · CZK ↔ 원화 즉시 변환', action: `closeOverlay('search'); goToGuideSection('currency')` });
+  }
+  if ('10만원 십만원 이심 esim 헌금 뮌헨교회 버스비 교구장 이주화 문의'.includes(q) || q.includes('10만원') || q.includes('이주화') || q.includes('교구장') || q.includes('헌금') || q.includes('버스비')) {
+    hits.push({ type: '필독 공지', badge: '교구장님 안내', title: '필수 준비비 10만원 · 여권 · 감기약 · 문의처', sub: 'eSIM + 뮌헨교회 헌금 + 공항 왕복 버스비(10만원 별도) · 문의: 교구장님·이주화 부장님', action: `closeOverlay('search'); switchTab('home')` });
+  }
+  if ('김치 캔김치 캔 김치 비닐 터짐 고추장 컵라면 된장국 미역국 텀블러 커피 크로스백 백팩 털모자 방수 신발 감기약 몸살약'.includes(q) || q.includes('김치') || q.includes('텀블러') || q.includes('감기') || q.includes('크로스백')) {
+    hits.push({ type: '준비 팁', badge: '식사·수하물', title: '캔 김치(비닐 금지) · 텀블러 · 신발 2켤레 · 감기약 안내', sub: '비닐 김치는 기압차로 터짐 주의 · 개인 복용약/감기약 각자 지참 · 방수 신발 2켤레', action: `closeOverlay('search'); goToGuideSection('tips')` });
   }
 
   if (!hits.length) {
@@ -1413,6 +1416,80 @@ function renderHome() {
         </div>
       </section>
 
+      <!-- District Leader Priority Pre-Departure Notice Card -->
+      ${renderCollapsibleCard({
+        key: 'homeLeaderNotice',
+        cardClass: 'notice-priority-card',
+        titleHtml: `<h2 class="text-base sm:text-lg font-extrabold text-ink inline-flex items-center gap-1.5">${ICONS.alert}<span>교구장님 출발 전 필독 공지</span></h2>`,
+        badgeHtml: '<span class="text-[11px] font-extrabold px-2 py-0.5 bg-coral text-white rounded-lg">반드시 확인!</span>',
+        summaryText: '여권 재확인 · 현금 10만원 별도(eSIM·헌금·버스비) · 개인약/감기약 필수 · 캔 김치만(비닐 금지)',
+        defaultOpen: !trip.inTrip || trip.currentDay === 1,
+        bodyHtml: `
+          <div class="notice-urgent-grid">
+            <div class="notice-urgent-box">
+              <span class="notice-urgent-num">${ICONS.alert}<span>핵심 필수 ① · 여권 재확인</span></span>
+              <div class="notice-urgent-title">1월 5일 수원대교회 올 때 여권 확인 또 확인!</div>
+              <p class="notice-urgent-desc">출발 당일(1/5 화) 수원대교회로 오시기 전에 <strong class="text-ink">반드시 여권을 확인하고 또 확인</strong>해서 꼭 지참해 주세요.</p>
+            </div>
+
+            <div class="notice-urgent-box">
+              <span class="notice-urgent-num">${ICONS.alert}<span>핵심 필수 ② · 준비비 10만원 (유로와 별도!)</span></span>
+              <div class="notice-urgent-title">한국 원화 10만원을 별도로 준비해 오세요</div>
+              <p class="notice-urgent-desc"><strong class="text-ink">① eSIM(이심칩) ② 현지 뮌헨교회 방문 헌금 ③ 출발·귀국일 공항 왕복 버스비</strong> 포함 금액입니다. (개인 용돈 유로화와 별도)</p>
+            </div>
+
+            <div class="notice-urgent-box">
+              <span class="notice-urgent-num">${ICONS.alert}<span>★ 가장 중요 ③ · 개인약 &amp; 감기·몸살약</span></span>
+              <div class="notice-urgent-title">개인 복용약 + 종합감기·몸살약 각자 필수 지참!</div>
+              <p class="notice-urgent-desc">추운 날씨로 감기·몸살이 많아 <strong class="text-ink">작년·재작년에도 공용 상비약이 부족</strong>했습니다. 개인 처방약과 종합감기약을 각자 조금씩 꼭 챙겨 오세요.</p>
+            </div>
+
+            <div class="notice-urgent-box is-navy">
+              <span class="notice-urgent-num">${ICONS.alert}<span>사고 주의 ④ · 김치는 ‘캔 김치’만!</span></span>
+              <div class="notice-urgent-title">❌ 비닐 포장 김치 절대 금지 (기압차 폭발 주의)</div>
+              <p class="notice-urgent-desc">비닐 김치는 비행기 기압차로 부풀어 올라 <strong class="text-ink">캐리어 안에서 터진 실제 사고</strong>가 있었습니다. 반드시 <strong class="text-ink">캔 김치</strong>로 준비하세요.</p>
+            </div>
+          </div>
+
+          <div class="notice-subtips-grid">
+            <div class="notice-subtip-item">
+              <strong class="text-ink block mb-0.5">❄️ 방한 의류 &amp; 신발 반드시 2켤레</strong>
+              한국 1월처럼 춥습니다. 가장 따뜻한 패딩·장갑·목도리·털모자 필수! 비·눈에 젖고 미끄러울 수 있으니 <strong class="text-ink">따뜻하고 젖지 않는 편한 신발 2켤레</strong>를 꼭 챙기세요.
+            </div>
+            <div class="notice-subtip-item">
+              <strong class="text-ink block mb-0.5">🍲 한식 반찬 &amp; 텀블러 커피 꿀팁</strong>
+              캔 김치·고추장·김·참치캔·장조림·컵라면·즉석 된장국/미역국 추천(호텔 포트 활용·아침 조식 곁들임). <strong class="text-ink">텀블러</strong>를 챙기면 호텔 조식 커피를 담아 이동하며 마실 수 있습니다.
+            </div>
+            <div class="notice-subtip-item">
+              <strong class="text-ink block mb-0.5">🧳 캐리어 20kg 패킹 &amp; 크로스백 추천</strong>
+              최대 23kg이나 귀국 선물 무게를 고려해 <strong class="text-ink">출발 시 20kg 이하</strong> 권장. 현지 이동용 <strong class="text-ink">크로스백(여권·지갑·휴대폰)</strong>과 백팩(충전기·우산·자켓)이 유용합니다.
+            </div>
+            <div class="notice-subtip-item">
+              <strong class="text-ink block mb-0.5">💶 개인 용돈 유로화 소액권 환전</strong>
+              용돈은 한국에서 <strong class="text-ink">10·20·50유로 소액권</strong>으로 미리 환전하세요(100유로 지폐 사용 불편). 체코·헝가리 화폐는 현지 환전 및 카드 결제가 가능합니다.
+            </div>
+          </div>
+
+          <div class="notice-contact-strip flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong class="text-white">💬 준비 중 궁금한 점 문의:</strong>
+              <span class="text-slate-200"> <strong>교구장님</strong> 또는 <strong>이주화 부장님</strong>(개인톡) / 모두가 함께 볼 수 있도록 <strong>단체 카톡방</strong>에 올려 주세요.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xs:grid-cols-2 gap-2">
+            <button type="button" onclick="switchTab('checklist')"
+              class="min-h-[44px] px-3 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+              ${ICONS.checklist}<span>준비물 체크리스트 바로가기</span>${ICONS.chevRight}
+            </button>
+            <button type="button" onclick="goToGuideSection('tips')"
+              class="min-h-[44px] px-3 rounded-xl border border-border bg-bg hover:bg-navy-tint text-ink font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+              <span>식사·방한·환전 상세 안내</span>${ICONS.chevRight}
+            </button>
+          </div>
+        `
+      })}
+
       <!-- Highlight Landmarks Photo Strip -->
       <section class="space-y-2.5">
         <div class="flex items-end justify-between gap-2 px-0.5">
@@ -1553,14 +1630,14 @@ function renderHome() {
 
           <section class="bg-[#1B365D] text-white rounded-2xl p-4 xs:p-5 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-blue-200 uppercase tracking-wider">출발 전 당부 & A4 출력</div>
+              <div class="text-xs font-bold text-blue-200 uppercase tracking-wider">출발 전 당부 &amp; A4 출력</div>
               <button type="button" onclick="printSummary()"
                 class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold inline-flex items-center gap-1">
                 ${ICONS.printer}<span>A4 인쇄</span>
               </button>
             </div>
             <p class="text-sm text-slate-100 leading-relaxed">
-              출발 전 틈틈이 운동하며 체력을 관리해 두시길 권장합니다. <strong class="text-white underline underline-offset-4">여권은 출발 전날 미리 챙겨 두세요.</strong>
+              <strong class="text-white underline underline-offset-4">여권·현금 10만원·개인 복용약과 감기약</strong>을 출발 전날 다시 한 번 꼭 확인해 주세요. 문의는 교구장님·이주화 부장님 또는 단체 카톡방으로 편하게 남겨 주세요.
             </p>
           </section>
         </div>
@@ -2692,29 +2769,34 @@ function renderGuide() {
       <div class="grid grid-cols-1 fold:grid-cols-2 gap-4">
         <section class="bg-surface border border-border rounded-2xl shadow-card p-4 xs:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-ink flex items-center gap-2">${ICONS.luggage}<span>위탁 수하물</span></h3>
-            <span class="text-xs font-bold text-cobalt bg-cobalt-tint px-2.5 py-1 rounded-lg">1개 · 23kg 이하</span>
+            <h3 class="text-base sm:text-lg font-bold text-ink flex items-center gap-2">${ICONS.luggage}<span>위탁 수하물 (캐리어)</span></h3>
+            <span class="text-xs font-bold text-cobalt bg-cobalt-tint px-2.5 py-1 rounded-lg">1개 · 최대 23kg (출발 20kg 권장)</span>
           </div>
           <ul class="text-xs xs:text-sm text-sub space-y-2 list-disc pl-5 leading-relaxed">
-            <li>부피보다 <strong class="text-ink">무게 초과</strong>에 주의해 주세요. 귀국 기념품을 고려해 <strong class="text-ink">출발 시 20kg 미만</strong> 권장.</li>
+            <li><strong class="text-ink">출발 시 20kg 이하 패킹 권장:</strong> 귀국 시 기념품·선물로 무게가 늘어나므로 여유를 두고 싸 주세요.</li>
             <li>캐리어는 <strong class="text-ink">28인치 이하</strong> 권장 (유럽 호텔 엘리베이터가 작거나 없는 경우 대비).</li>
+            <li><strong class="text-coral">❌ 비닐 포장 김치 절대 금지:</strong> 비행기 기압차로 부풀어 캐리어 안에서 터질 수 있으니 반드시 <strong class="text-ink">캔 김치</strong>로 준비하세요.</li>
           </ul>
         </section>
         <section class="bg-surface border border-border rounded-2xl shadow-card p-4 xs:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-ink flex items-center gap-2">${ICONS.luggage}<span>기내 수하물</span></h3>
+            <h3 class="text-base sm:text-lg font-bold text-ink flex items-center gap-2">${ICONS.luggage}<span>기내 수하물 &amp; 현지 가방</span></h3>
             <span class="text-xs font-bold text-navy bg-navy-tint px-2.5 py-1 rounded-lg">휴대용 가방 1개</span>
           </div>
-          <p class="text-xs xs:text-sm text-sub leading-relaxed">최대 규격: <strong class="text-ink">너비 56cm × 높이 36cm × 깊이 23cm</strong> 이하</p>
+          <ul class="text-xs xs:text-sm text-sub space-y-2 list-disc pl-5 leading-relaxed">
+            <li>기내 최대 규격: <strong class="text-ink">너비 56cm × 높이 36cm × 깊이 23cm</strong> 이하</li>
+            <li><strong class="text-ink">크로스백 추천:</strong> 현지 도보 이동 시 <strong class="text-ink">여권·지갑·휴대폰</strong> 보관에 가장 안전하고 편리합니다.</li>
+            <li><strong class="text-ink">백팩(선택 추천):</strong> 충전기 케이블, 우산, 얇은 자켓, 책 등을 넣어 다니기 좋습니다.</li>
+          </ul>
         </section>
         <section class="bg-coral-tint border border-coral/30 rounded-2xl p-4 xs:p-5 space-y-2">
           <div class="flex items-center gap-2 text-coral font-bold text-sm xs:text-base">${ICONS.alert}<span>위탁 수하물 금지 (반드시 기내 휴대)</span></div>
-          <p class="text-sm font-bold text-ink">고가 전자기기, 현금(화폐), 보조배터리, 라이터</p>
-          <p class="text-xs text-sub leading-relaxed">※ 절대 위탁 캐리어에 넣지 마시고 반드시 기내 가방에 챙겨 주세요.</p>
+          <p class="text-sm font-bold text-ink">여권, 현금(10만원·유로), 개인 처방약, 고가 전자기기, 보조배터리, 라이터</p>
+          <p class="text-xs text-sub leading-relaxed">※ 절대 위탁 캐리어에 넣지 마시고 반드시 기내 가방(크로스백/백팩)에 챙겨 주세요.</p>
         </section>
         <section class="bg-surface border border-coral/35 rounded-2xl shadow-card p-4 xs:p-5 space-y-2">
           <div class="flex items-center gap-2 text-coral font-bold text-sm xs:text-base">${ICONS.alert}<span>기내 수하물 금지 (반드시 위탁)</span></div>
-          <p class="text-sm font-bold text-ink">큰 액체 · 젤류 (화장품, 샴푸, 치약 등)</p>
+          <p class="text-sm font-bold text-ink">큰 액체 · 젤류 (화장품, 샴푸, 치약) 및 캔 김치·반찬류</p>
           <p class="text-xs text-sub leading-relaxed">※ 작은 핸드크림 등은 <strong class="text-ink">용기당 100ml 이하, 총합 1L 이하 투명 지퍼백</strong>만 기내 반입 가능.</p>
         </section>
       </div>
@@ -2724,29 +2806,54 @@ function renderGuide() {
       <div class="grid grid-cols-1 fold:grid-cols-2 gap-4">
         <section class="bg-surface border border-border rounded-2xl shadow-card p-4 xs:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-ink">날씨 안내</h3>
+            <h3 class="text-base sm:text-lg font-bold text-ink">날씨 · 방한 · 신발 안내</h3>
             <span class="text-xs xs:text-sm font-extrabold text-cobalt bg-cobalt-tint px-3 py-1 rounded-lg">-3℃ ~ +5℃</span>
           </div>
-          <p class="text-xs xs:text-sm text-sub leading-relaxed">방문 도시별 상이하며 <strong class="text-ink">-3℃ ~ +5℃</strong> 수준이 예상됩니다.</p>
-          <div class="p-3.5 bg-bg rounded-xl text-xs xs:text-sm text-ink font-medium">한국 겨울과 비슷하므로 눈과 영하 기온에 대비해 두꺼운 패딩·장갑·목도리를 꼭 준비해 주세요.</div>
-        </section>
-        <section class="bg-surface border border-border rounded-2xl shadow-card p-4 xs:p-5 space-y-3">
-          <h3 class="text-base sm:text-lg font-bold text-ink">식사 및 식문화 안내</h3>
           <ul class="text-xs xs:text-sm text-sub space-y-2 list-disc pl-5 leading-relaxed">
-            <li><strong class="text-ink">추가 요금:</strong> 유럽은 물 포함 별도 추가금 발생. 식당 물은 경비 포함 제공, 주류·음료는 개별 구매.</li>
-            <li><strong class="text-ink">식문화:</strong> 빵과 고기가 주식이며, 동유럽 음식은 전반적으로 짜게 느껴질 수 있습니다.</li>
-            <li><strong class="text-ink">외부 음식:</strong> 식당 원칙상 반입 불가이나 <strong class="text-ink">튜브형 고추장·소스</strong> 정도는 가능.</li>
+            <li>한국 1월과 비슷한 영하·눈 날씨입니다. <strong class="text-ink">가장 따뜻하고 두꺼운 패딩, 장갑, 목도리, 털모자</strong>를 꼭 준비해 주세요.</li>
+            <li><strong class="text-coral">신발은 반드시 2켤레(여분 1켤레 포함):</strong> 비·눈에 젖을 수 있고 미끄러운 돌길이 많으므로 <strong class="text-ink">따뜻하고 편하며 젖지 않는 신발</strong>을 권장합니다.</li>
           </ul>
         </section>
-        <section class="bg-surface border border-border rounded-2xl shadow-card p-4 xs:p-5 space-y-3 fold:col-span-2">
+        <section class="bg-surface border border-border rounded-2xl shadow-card p-4 xs:p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-ink">식사 · 한식 반찬 · 텀블러 꿀팁</h3>
+          <ul class="text-xs xs:text-sm text-sub space-y-2 list-disc pl-5 leading-relaxed">
+            <li><strong class="text-coral">❌ 비닐 포장 김치 절대 금지 → 반드시 ‘캔 김치’:</strong> 비행기 기압차로 비닐 김치가 캐리어 안에서 터진 실제 사례가 있습니다.</li>
+            <li><strong class="text-ink">추천 반찬 &amp; 즉석국:</strong> 캔 김치·튜브형 고추장·김·참치캔·장조림은 매일 아침 호텔 조식과 곁들이기 좋고, <strong class="text-ink">컵라면·즉석 된장국·미역국</strong>은 호텔 전기포트로 끓여 드시면 아주 유용합니다.</li>
+            <li><strong class="text-ink">텀블러 지참 추천:</strong> 매일 아침 호텔 조식 커피를 텀블러에 담아 이동하며 따뜻하게 드실 수 있습니다.</li>
+            <li><strong class="text-ink">식당 이용:</strong> 유럽은 물·음료 추가금이 발생하며(식당 식수는 포함), 외부 음식은 식당 원칙상 반입 불가입니다.</li>
+          </ul>
+        </section>
+        <section class="bg-surface border border-coral/35 rounded-2xl shadow-card p-4 xs:p-5 space-y-3 fold:col-span-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-ink">환전 및 카드 사용 안내</h3>
+            <h3 class="text-base sm:text-lg font-bold text-ink">준비비 10만원 &amp; 개인 환전 구분 안내</h3>
             <button type="button" onclick="goToGuideSection('currency')" class="text-xs font-bold text-cobalt hover:underline">환율 계산기 열기 →</button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs xs:text-sm text-sub leading-relaxed">
-            <div class="p-3.5 bg-bg rounded-xl"><strong class="text-ink block mb-1">유로화 사전 환전</strong>유로화는 한국에서 미리 준비해 주세요. <strong class="text-ink">100유로 지폐는 현지에서 사용하기에 단위가 크므로, 10유로·20유로·50유로 등 소액권 지폐로 준비하는 것을 권장합니다.</strong></div>
-            <div class="p-3.5 bg-bg rounded-xl"><strong class="text-ink block mb-1">체코 · 헝가리 화폐</strong>체코(CZK)·헝가리(HUF)는 자국 화폐를 사용하며 한국 사전 환전이 어렵습니다.</div>
-            <div class="p-3.5 bg-bg rounded-xl"><strong class="text-ink block mb-1">카드 결제 권장</strong>대부분 카드 결제 가능. 해외 결제 가능한 <strong class="text-ink">비자·마스터 카드</strong> 필수 확인(트래블월렛·트래블로그 추천).</div>
+            <div class="p-3.5 bg-coral-tint border border-coral/30 rounded-xl">
+              <strong class="text-coral block mb-1">① 필수 준비비 현금 10만원 (원화 · 별도!)</strong>
+              개인 용돈과 별도로 <strong class="text-ink">한국 원화 10만원</strong>을 준비해 오세요. (<strong class="text-ink">eSIM 이심칩 + 현지 뮌헨교회 헌금 + 출발·귀국 공항 왕복 버스비</strong>)
+            </div>
+            <div class="p-3.5 bg-bg rounded-xl">
+              <strong class="text-ink block mb-1">② 개인 용돈 유로화 사전 환전</strong>
+              유로화는 한국에서 미리 준비해 주세요. <strong class="text-ink">100유로 지폐는 현지에서 사용하기에 단위가 크므로, 10유로·20유로·50유로 등 소액권 지폐로 준비하는 것을 권장합니다.</strong>
+            </div>
+            <div class="p-3.5 bg-bg rounded-xl">
+              <strong class="text-ink block mb-1">③ 체코·헝가리 화폐 &amp; 카드 결제</strong>
+              체코(CZK)·헝가리(HUF)는 현지 환전이 가능하며, 대부분 카드 결제가 됩니다. 해외 결제 가능한 <strong class="text-ink">비자·마스터 카드(트래블월렛·트래블로그)</strong>를 꼭 확인하세요.
+            </div>
+          </div>
+        </section>
+        <section class="bg-surface border border-border rounded-2xl shadow-card p-4 xs:p-5 space-y-3 fold:col-span-2">
+          <h3 class="text-base sm:text-lg font-bold text-ink flex items-center gap-1.5">${ICONS.alert}<span>개인 복용약·감기약 필수 지참 &amp; 문의처</span></h3>
+          <div class="grid grid-cols-1 fold:grid-cols-2 gap-3 text-xs xs:text-sm text-sub leading-relaxed">
+            <div class="p-3.5 bg-coral-tint border border-coral/30 rounded-xl">
+              <strong class="text-coral block mb-1">★ 가장 중요: 개인약 &amp; 종합감기·몸살약</strong>
+              개인 복용약은 반드시 본인이 기내 휴대하세요. 추운 날씨 탓에 감기·몸살이 잦아 <strong class="text-ink">작년·재작년에도 인솔측 상비약이 부족</strong>했습니다. <strong class="text-ink">종합감기약·몸살약을 각자 조금씩 꼭 준비</strong>해 오시기 바랍니다.
+            </div>
+            <div class="p-3.5 bg-navy-tint border border-border rounded-xl">
+              <strong class="text-navy block mb-1">💬 출발 전 문의 및 소통 안내</strong>
+              준비 중 궁금한 점이 있으시면 <strong class="text-ink">교구장님 또는 이주화 부장님(개인톡)</strong>으로 문의하시거나, 모두가 함께 보고 준비할 수 있도록 <strong class="text-ink">단체 카카오톡방</strong>에 올려 주세요.
+            </div>
           </div>
         </section>
       </div>
@@ -2842,6 +2949,8 @@ function buildPrintSummary() {
       <tr><th>출발편 (핀에어)</th><td>AY 042 (01/05 23:00 인천 → 01/06 05:40 헬싱키) / AY 1401 (07:55 헬싱키 → 09:30 뮌헨)</td></tr>
       <tr><th>귀국편 (핀에어)</th><td>AY 1434 (01/13 13:25 베를린 → 16:20 헬싱키) / AY 041 (17:35 헬싱키 → 01/14 12:25 인천)</td></tr>
       <tr><th>긴급 연락처</th><td>유럽 통합 긴급신고: <strong>112</strong> · 외교부 영사콜센터: <strong>+82-2-3210-0404</strong>${state.wallet.leaderPhone ? ` · 인솔자(${escapeHtml(state.wallet.leaderName || '')}): <strong>${escapeHtml(state.wallet.leaderPhone)}</strong>` : ''}</td></tr>
+      <tr><th>필수 준비비 (원화)</th><td><strong>현금 10만원 별도 준비</strong> (eSIM 이심칩 · 현지 뮌헨교회 헌금 · 공항 왕복 버스비 포함 / 개인 유로 용돈 별도)</td></tr>
+      <tr><th>출발 전 핵심 주의</th><td>① 1/5 수원대교회 집결 시 <strong>여권 재확인</strong> ② <strong>개인 복용약·종합감기/몸살약 각자 필수 지참</strong> ③ <strong>캔 김치만 가능(비닐 김치 금지)</strong> ④ 방수·방한 신발 <strong>2켤레</strong> · 캐리어 <strong>20kg 이하</strong> · 텀블러/크로스백 추천 · 문의: 교구장님·이주화 부장님/단체 카톡방</td></tr>
     </table>
     <h2 style="font-size:11pt;margin:12px 0 4px;">2. 10일 전체 일정 요약</h2>
     <table>

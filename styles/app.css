@@ -1219,6 +1219,97 @@ html[data-theme="dark"] .speech-tab-btn.is-active {
 }
 
 /* =========================================================================
+   DISTRICT LEADER PRE-DEPARTURE PRIORITY NOTICE CARD
+   ========================================================================= */
+.notice-priority-card {
+  background: rgb(var(--c-surface));
+  border: 2px solid rgba(232, 93, 63, 0.5);
+  border-top: 4px solid #E85D3F;
+  border-radius: 1.125rem;
+  box-shadow: 0 4px 18px rgba(232, 93, 63, 0.09);
+  overflow: hidden;
+}
+.notice-urgent-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+@media (min-width: 640px) {
+  .notice-urgent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.notice-urgent-box {
+  background: rgb(var(--c-coral-tint));
+  border: 1px solid rgba(232, 93, 63, 0.34);
+  border-radius: 0.875rem;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.notice-urgent-box.is-navy {
+  background: rgb(var(--c-navy-tint));
+  border-color: rgba(27, 54, 93, 0.24);
+}
+.notice-urgent-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 11px;
+  font-weight: 800;
+  color: #C94428;
+}
+.notice-urgent-box.is-navy .notice-urgent-num {
+  color: #1B365D;
+}
+.notice-urgent-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.38;
+  color: rgb(var(--c-ink));
+}
+.notice-urgent-desc {
+  font-size: 0.8rem;
+  line-height: 1.58;
+  color: rgb(var(--c-sub));
+}
+.notice-subtips-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+}
+@media (min-width: 640px) {
+  .notice-subtips-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.notice-subtip-item {
+  background: rgb(var(--c-bg));
+  border: 1px solid rgb(var(--c-border));
+  border-radius: 0.75rem;
+  padding: 0.72rem 0.85rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: rgb(var(--c-sub));
+}
+.notice-contact-strip {
+  background: linear-gradient(135deg, #1B365D 0%, #132744 100%);
+  color: #FFFFFF;
+  border-radius: 0.875rem;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+html[data-theme="dark"] .notice-priority-card {
+  border-color: rgba(255, 138, 112, 0.48);
+  border-top-color: #FF8A70;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .notice-urgent-num { color: #FFA28C; }
+html[data-theme="dark"] .notice-urgent-box.is-navy {
+  background: rgba(38, 78, 134, 0.3);
+  border-color: rgba(125, 180, 255, 0.3);
+}
+html[data-theme="dark"] .notice-urgent-box.is-navy .notice-urgent-num { color: #93C5FD; }
+
+/* =========================================================================
    DEDICATED A4 PRINT / PDF VIEW (@media print)
    ========================================================================= */
 #print-summary-sheet { display: none; }
