@@ -70,6 +70,7 @@ const state = {
   modalAttrId: null,
   modalSpeechId: null,
   speechTab: 'summary',
+  noticeTab: 'must',
   lastFocusedEl: null,
   openOverlays: []
 };
@@ -1300,6 +1301,89 @@ function openSpeechModal(speechId, initialTab) {
 // =========================================================================
 // 16. TAB 1: HOME (PHOTO HERO + LIVE TODAY/NOW + 4-WAY UTILITY LAUNCHER)
 // =========================================================================
+function renderHomeNoticePanel(tab) {
+  if (tab === 'tips') {
+    return `
+      <div class="notice-subtips-grid">
+        <div class="notice-subtip-item">
+          <strong class="text-ink block mb-0.5">❄️ 방한 의류 &amp; 신발 반드시 2켤레</strong>
+          한국 1월처럼 춥습니다. 가장 따뜻한 패딩·장갑·목도리·털모자 필수! 비·눈에 젖고 미끄러울 수 있으니 <strong class="text-ink">따뜻하고 젖지 않는 편한 신발 2켤레</strong>를 꼭 챙기세요.
+        </div>
+        <div class="notice-subtip-item">
+          <strong class="text-ink block mb-0.5">🍲 한식 반찬 &amp; 텀블러 커피 꿀팁</strong>
+          캔 김치·고추장·김·참치캔·장조림·컵라면·즉석 된장국/미역국 추천(호텔 포트 활용·아침 조식 곁들임). <strong class="text-ink">텀블러</strong>를 챙기면 호텔 조식 커피를 담아 이동하며 마실 수 있습니다.
+        </div>
+        <div class="notice-subtip-item">
+          <strong class="text-ink block mb-0.5">🧳 캐리어 20kg 패킹 &amp; 크로스백 추천</strong>
+          최대 23kg이나 귀국 선물 무게를 고려해 <strong class="text-ink">출발 시 20kg 이하</strong> 권장. 현지 이동용 <strong class="text-ink">크로스백(여권·지갑·휴대폰)</strong>과 백팩(충전기·우산·자켓)이 유용합니다.
+        </div>
+        <div class="notice-subtip-item">
+          <strong class="text-ink block mb-0.5">💶 개인 용돈 유로화 소액권 환전</strong>
+          용돈은 한국에서 <strong class="text-ink">10·20·50유로 소액권</strong>으로 미리 환전하세요(100유로 지폐 사용 불편). 체코·헝가리 화폐는 현지 환전 및 카드 결제가 가능합니다.
+        </div>
+      </div>
+
+      <div class="notice-contact-strip">
+        <strong class="text-white">💬 준비 중 궁금한 점 문의:</strong>
+        <span class="text-slate-200"> <strong>교구장님</strong> 또는 <strong>이주화 부장님</strong>(개인톡) / 모두가 함께 볼 수 있도록 <strong>단체 카톡방</strong>에 올려 주세요.</span>
+      </div>
+    `;
+  }
+  return `
+    <div class="notice-urgent-grid">
+      <div class="notice-urgent-box">
+        <span class="notice-urgent-num">${ICONS.alert}<span>필수 ① · 여권 재확인</span></span>
+        <div class="notice-urgent-title">1월 5일 수원대교회 올 때 여권 확인 또 확인!</div>
+        <p class="notice-urgent-desc">출발 당일(1/5 화) 수원대교회로 오시기 전에 <strong class="text-ink">반드시 여권을 확인하고 또 확인</strong>해서 꼭 지참해 주세요.</p>
+      </div>
+
+      <div class="notice-urgent-box">
+        <span class="notice-urgent-num">${ICONS.alert}<span>필수 ② · 준비비 10만원 (유로와 별도!)</span></span>
+        <div class="notice-urgent-title">한국 원화 10만원을 별도로 준비해 오세요</div>
+        <p class="notice-urgent-desc"><strong class="text-ink">① eSIM(이심칩) ② 현지 뮌헨교회 방문 헌금 ③ 출발·귀국일 공항 왕복 버스비</strong> 포함 금액입니다. (개인 용돈 유로화와 별도)</p>
+      </div>
+
+      <div class="notice-urgent-box">
+        <span class="notice-urgent-num">${ICONS.alert}<span>★ 가장 중요 ③ · 개인약 &amp; 감기·몸살약</span></span>
+        <div class="notice-urgent-title">개인 복용약 + 종합감기·몸살약 각자 필수 지참!</div>
+        <p class="notice-urgent-desc">추운 날씨로 감기·몸살이 많아 <strong class="text-ink">작년·재작년에도 공용 상비약이 부족</strong>했습니다. 개인 처방약과 종합감기약을 각자 조금씩 꼭 챙겨 오세요.</p>
+      </div>
+
+      <div class="notice-urgent-box is-navy">
+        <span class="notice-urgent-num">${ICONS.alert}<span>사고 주의 ④ · 김치는 ‘캔 김치’만!</span></span>
+        <div class="notice-urgent-title">❌ 비닐 포장 김치 절대 금지 (기압차 폭발 주의)</div>
+        <p class="notice-urgent-desc">비닐 김치는 비행기 기압차로 부풀어 올라 <strong class="text-ink">캐리어 안에서 터진 실제 사고</strong>가 있었습니다. 반드시 <strong class="text-ink">캔 김치</strong>로 준비하세요.</p>
+      </div>
+    </div>
+  `;
+}
+
+function setHomeNoticeTab(tab) {
+  state.noticeTab = tab === 'tips' ? 'tips' : 'must';
+  const panel = document.getElementById('home-notice-panel');
+  const bMust = document.getElementById('notice-tab-must');
+  const bTips = document.getElementById('notice-tab-tips');
+  if (panel) panel.innerHTML = renderHomeNoticePanel(state.noticeTab);
+  if (bMust) {
+    bMust.classList.toggle('is-active', state.noticeTab === 'must');
+    bMust.setAttribute('aria-selected', String(state.noticeTab === 'must'));
+  }
+  if (bTips) {
+    bTips.classList.toggle('is-active', state.noticeTab === 'tips');
+    bTips.setAttribute('aria-selected', String(state.noticeTab === 'tips'));
+  }
+}
+
+function focusLeaderNotice() {
+  const key = 'homeLeaderNotice';
+  const body = document.getElementById(`col-body-${key}`);
+  if (body && body.classList.contains('hidden')) toggleCollapsible(key);
+  const anchor = document.getElementById('home-leader-notice-anchor');
+  if (anchor && typeof anchor.scrollIntoView === 'function') {
+    anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function renderHome() {
   const trip = getTripStatus();
   const total = state.checklist.length;
@@ -1350,12 +1434,21 @@ function renderHome() {
   }).join('');
 
   return `
-    <div class="fade-in space-y-4 sm:space-y-5">
+    <div class="fade-in space-y-3.5 sm:space-y-5">
+      <!-- Top Above-the-Fold Urgent Notice Bar (Immediately Visible on Every Mobile Screen) -->
+      <button type="button" onclick="focusLeaderNotice()" class="home-notice-bar" aria-label="교구장님 출발 전 필독 공지 바로 보기">
+        <div class="min-w-0 flex-1">
+          <div class="text-xs xs:text-sm font-extrabold leading-snug">📢 교구장님 출발 전 필독 공지</div>
+          <div class="text-[11px] text-white/90 font-semibold truncate">여권 재확인 · 현금 10만원 · 감기약 필수 · 캔 김치만!</div>
+        </div>
+        <span class="home-notice-bar-pill">바로 보기 ↓</span>
+      </button>
+
       ${liveCardHtml}
 
       <!-- Visual Photo Hero Card (Executive Travel Aesthetic) -->
       <section class="bg-surface border border-border rounded-2xl shadow-card overflow-hidden">
-        <div class="relative min-h-[196px] sm:min-h-[224px] bg-[#132744] text-white p-4 xs:p-5 md:p-7 flex flex-col justify-between gap-4">
+        <div class="home-hero-media relative bg-[#132744] text-white p-4 xs:p-5 md:p-7 flex flex-col justify-between gap-3.5">
           <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hungarian_Parliament_Building_from_across_the_Danube%2C_2025-01-11.jpg/960px-Hungarian_Parliament_Building_from_across_the_Danube%2C_2025-01-11.jpg" alt="동유럽 부다페스트 야경" referrerpolicy="no-referrer"
             onerror="this.style.display='none'"
             class="absolute inset-0 w-full h-full object-cover object-center opacity-50" />
@@ -1416,7 +1509,8 @@ function renderHome() {
         </div>
       </section>
 
-      <!-- District Leader Priority Pre-Departure Notice Card -->
+      <!-- District Leader Priority Pre-Departure Notice Card (Mobile-First 2-Tab Design) -->
+      <div id="home-leader-notice-anchor" class="notice-anchor">
       ${renderCollapsibleCard({
         key: 'homeLeaderNotice',
         cardClass: 'notice-priority-card',
@@ -1425,70 +1519,30 @@ function renderHome() {
         summaryText: '여권 재확인 · 현금 10만원 별도(eSIM·헌금·버스비) · 개인약/감기약 필수 · 캔 김치만(비닐 금지)',
         defaultOpen: !trip.inTrip || trip.currentDay === 1,
         bodyHtml: `
-          <div class="notice-urgent-grid">
-            <div class="notice-urgent-box">
-              <span class="notice-urgent-num">${ICONS.alert}<span>핵심 필수 ① · 여권 재확인</span></span>
-              <div class="notice-urgent-title">1월 5일 수원대교회 올 때 여권 확인 또 확인!</div>
-              <p class="notice-urgent-desc">출발 당일(1/5 화) 수원대교회로 오시기 전에 <strong class="text-ink">반드시 여권을 확인하고 또 확인</strong>해서 꼭 지참해 주세요.</p>
-            </div>
-
-            <div class="notice-urgent-box">
-              <span class="notice-urgent-num">${ICONS.alert}<span>핵심 필수 ② · 준비비 10만원 (유로와 별도!)</span></span>
-              <div class="notice-urgent-title">한국 원화 10만원을 별도로 준비해 오세요</div>
-              <p class="notice-urgent-desc"><strong class="text-ink">① eSIM(이심칩) ② 현지 뮌헨교회 방문 헌금 ③ 출발·귀국일 공항 왕복 버스비</strong> 포함 금액입니다. (개인 용돈 유로화와 별도)</p>
-            </div>
-
-            <div class="notice-urgent-box">
-              <span class="notice-urgent-num">${ICONS.alert}<span>★ 가장 중요 ③ · 개인약 &amp; 감기·몸살약</span></span>
-              <div class="notice-urgent-title">개인 복용약 + 종합감기·몸살약 각자 필수 지참!</div>
-              <p class="notice-urgent-desc">추운 날씨로 감기·몸살이 많아 <strong class="text-ink">작년·재작년에도 공용 상비약이 부족</strong>했습니다. 개인 처방약과 종합감기약을 각자 조금씩 꼭 챙겨 오세요.</p>
-            </div>
-
-            <div class="notice-urgent-box is-navy">
-              <span class="notice-urgent-num">${ICONS.alert}<span>사고 주의 ④ · 김치는 ‘캔 김치’만!</span></span>
-              <div class="notice-urgent-title">❌ 비닐 포장 김치 절대 금지 (기압차 폭발 주의)</div>
-              <p class="notice-urgent-desc">비닐 김치는 비행기 기압차로 부풀어 올라 <strong class="text-ink">캐리어 안에서 터진 실제 사고</strong>가 있었습니다. 반드시 <strong class="text-ink">캔 김치</strong>로 준비하세요.</p>
-            </div>
+          <div class="notice-tabs" role="tablist" aria-label="교구장님 공지 항목">
+            <button type="button" id="notice-tab-must" role="tab" aria-selected="${state.noticeTab === 'must'}" onclick="setHomeNoticeTab('must')"
+              class="notice-tab-btn ${state.noticeTab === 'must' ? 'is-active' : ''}">필수 4가지 (필독)</button>
+            <button type="button" id="notice-tab-tips" role="tab" aria-selected="${state.noticeTab === 'tips'}" onclick="setHomeNoticeTab('tips')"
+              class="notice-tab-btn ${state.noticeTab === 'tips' ? 'is-active' : ''}">방한·음식·가방·문의</button>
           </div>
 
-          <div class="notice-subtips-grid">
-            <div class="notice-subtip-item">
-              <strong class="text-ink block mb-0.5">❄️ 방한 의류 &amp; 신발 반드시 2켤레</strong>
-              한국 1월처럼 춥습니다. 가장 따뜻한 패딩·장갑·목도리·털모자 필수! 비·눈에 젖고 미끄러울 수 있으니 <strong class="text-ink">따뜻하고 젖지 않는 편한 신발 2켤레</strong>를 꼭 챙기세요.
-            </div>
-            <div class="notice-subtip-item">
-              <strong class="text-ink block mb-0.5">🍲 한식 반찬 &amp; 텀블러 커피 꿀팁</strong>
-              캔 김치·고추장·김·참치캔·장조림·컵라면·즉석 된장국/미역국 추천(호텔 포트 활용·아침 조식 곁들임). <strong class="text-ink">텀블러</strong>를 챙기면 호텔 조식 커피를 담아 이동하며 마실 수 있습니다.
-            </div>
-            <div class="notice-subtip-item">
-              <strong class="text-ink block mb-0.5">🧳 캐리어 20kg 패킹 &amp; 크로스백 추천</strong>
-              최대 23kg이나 귀국 선물 무게를 고려해 <strong class="text-ink">출발 시 20kg 이하</strong> 권장. 현지 이동용 <strong class="text-ink">크로스백(여권·지갑·휴대폰)</strong>과 백팩(충전기·우산·자켓)이 유용합니다.
-            </div>
-            <div class="notice-subtip-item">
-              <strong class="text-ink block mb-0.5">💶 개인 용돈 유로화 소액권 환전</strong>
-              용돈은 한국에서 <strong class="text-ink">10·20·50유로 소액권</strong>으로 미리 환전하세요(100유로 지폐 사용 불편). 체코·헝가리 화폐는 현지 환전 및 카드 결제가 가능합니다.
-            </div>
+          <div id="home-notice-panel" class="space-y-3">
+            ${renderHomeNoticePanel(state.noticeTab)}
           </div>
 
-          <div class="notice-contact-strip flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <strong class="text-white">💬 준비 중 궁금한 점 문의:</strong>
-              <span class="text-slate-200"> <strong>교구장님</strong> 또는 <strong>이주화 부장님</strong>(개인톡) / 모두가 함께 볼 수 있도록 <strong>단체 카톡방</strong>에 올려 주세요.</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 xs:grid-cols-2 gap-2">
+          <div class="grid grid-cols-1 xs:grid-cols-2 gap-2 pt-1">
             <button type="button" onclick="switchTab('checklist')"
               class="min-h-[44px] px-3 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-              ${ICONS.checklist}<span>준비물 체크리스트 바로가기</span>${ICONS.chevRight}
+              ${ICONS.checklist}<span>체크리스트에서 확인</span>${ICONS.chevRight}
             </button>
             <button type="button" onclick="goToGuideSection('tips')"
               class="min-h-[44px] px-3 rounded-xl border border-border bg-bg hover:bg-navy-tint text-ink font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5">
-              <span>식사·방한·환전 상세 안내</span>${ICONS.chevRight}
+              <span>식사·방한·환전 상세</span>${ICONS.chevRight}
             </button>
           </div>
         `
       })}
+      </div>
 
       <!-- Highlight Landmarks Photo Strip -->
       <section class="space-y-2.5">
@@ -3217,7 +3271,17 @@ function initPwaSupport() {
       if (existing) existing.href = URL.createObjectURL(blob);
     } catch (e) {}
   } else if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+      try { reg.update(); } catch (e) {}
+    }).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      try {
+        if (!sessionStorage.getItem('gn_ee_sw_reloaded_v11')) {
+          sessionStorage.setItem('gn_ee_sw_reloaded_v11', '1');
+          window.location.reload();
+        }
+      } catch (e) {}
+    });
   }
 }
 

@@ -1,13 +1,13 @@
-const CACHE_NAME = 'east-europe-2027-v10';
+const CACHE_NAME = 'east-europe-2027-v11';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './styles/tailwind.css',
-  './styles/app.css',
-  './data/travel-data.js',
-  './data/pilgrimage-data.js',
-  './js/app.js',
+  './styles/tailwind.css?v=20261226',
+  './styles/app.css?v=20261226',
+  './data/travel-data.js?v=20261226',
+  './data/pilgrimage-data.js?v=20261226',
+  './js/app.js?v=20261226',
   './icon.svg',
   './icon-192.png',
   './icon-512.png'
@@ -35,10 +35,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Navigation / HTML: Network-first with instant Cache fallback (always works offline)
+  // Navigation / HTML / Same-origin JS & CSS: Network-first bypassing stale mobile HTTP cache
   if (req.mode === 'navigate' || url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
